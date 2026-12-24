@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎉 अष्टकोण नव वर्ष 2027 🎊 (v13)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --gold: #fcc419;
+            --gold-bright: #ffe066;
+            --gold-deep: #b8860b;
+            --red: #ff1111;
+            --green: #25D366;
+            --green-dark: #128C7E;
+            --cyan: #66d9e8;
+            --purple: #b197fc;
+            --mint: #38d9a9;
+            --rose-accent: #ff4d6d;
+            --active-accent: #ff4d6d;
+            --bg: #04040a;
+            --panel: rgba(14, 15, 28, 0.94);
+            --border-gold: rgba(252, 196, 25, 0.48);
+            --text: #f8f9fa;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            margin: 0; padding: 0; min-height: 100vh;
+            background-color: var(--bg); color: var(--text);
+            font-family: 'Tiro Devanagari Hindi', 'Poppins', Georgia, serif;
+            overflow-x: hidden; font-variant-numeric: tabular-nums;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(252, 196, 25, 0.22) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(255, 77, 109, 0.22) 0%, transparent 42%),
+                radial-gradient(circle at 50% 45%, rgba(102, 217, 232, 0.16) 0%, transparent 60%);
+            background-attachment: fixed;
+        }
+
+        .screen-ant-crawl {
+            position: fixed; inset: 0; pointer-events: none; z-index: 45; padding: 3px; border-radius: 18px;
+            background: repeating-linear-gradient(90deg, #ffe066 0 10px, transparent 10px 18px, #ff4d6d 18px 28px, transparent 28px 36px, #66d9e8 36px 46px, transparent 46px 54px);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            background-size: 260px 100%; animation: screenAntMarch 1.4s linear infinite;
+        }
+        @keyframes screenAntMarch { 0% { background-position: 0 0; } 100% { background-position: 260px 0; } }
+
+        #fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+        .edge-wheels-layer { position: fixed; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+        .edge-mini-chariot-wheel {
+            position: absolute;
+            width: 20px; height: 20px;
+            margin-left: -10px; margin-top: -10px;
+            border-radius: 50%;
+            border: 1.8px dashed color-mix(in srgb, var(--ew-color, #ffe066) 92%, #fff 8%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(5, 6, 14, 0.68) 75%, transparent 100%);
+            box-shadow: 0 0 8px color-mix(in srgb, var(--ew-color, #ffe066) 65%, transparent);
+            animation: var(--ew-anim, spinCW 4.2s linear infinite);
+        }
+        .edge-mini-chariot-wheel::after {
+            content: ""; position: absolute; top: 50%; left: 50%;
+            width: 4px; height: 4px; margin: -2px; border-radius: 50%;
+            background: var(--ew-color, #ffe066);
+        }
+        .edge-mini-spoke {
+            position: absolute; top: 50%; left: 50%;
+            width: 15px; height: 1.3px; margin: -0.65px 0 0 -7.5px;
+            background: linear-gradient(90deg, transparent, var(--ew-color, #ffe066), #fff, var(--ew-color, #ffe066), transparent);
+        }
+
+        .box-corner-rig {
+            position: absolute;
+            width: 32px; height: 32px;
+            z-index: 28; pointer-events: none;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .box-corner-rig.tl { top: -11px; left: -11px; }
+        .box-corner-rig.tr { top: -11px; right: -11px; }
+        .box-corner-rig.bl { bottom: -11px; left: -11px; }
+        .box-corner-rig.br { bottom: -11px; right: -11px; }
+        .box-corner-wheel {
+            position: absolute; inset: 0; border-radius: 50%;
+            border: 2px dashed var(--bcw-color, #ffe066);
+            box-shadow: 0 0 8px var(--bcw-color, #ffe066);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), rgba(6, 8, 18, 0.85) 75%);
+            animation: var(--bcw-anim, spinCW 3.6s linear infinite);
+        }
+        .box-corner-wheel::before,
+        .box-corner-wheel::after {
+            content: ""; position: absolute; top: 50%; left: 50%;
+            width: 24px; height: 1.4px; margin: -0.7px 0 0 -12px;
+            background: linear-gradient(90deg, transparent, var(--bcw-color, #ffe066), #fff, var(--bcw-color, #ffe066), transparent);
+        }
+        .box-corner-wheel::after { transform: rotate(90deg); }
+        .box-corner-star {
+            position: relative; z-index: 2;
+            font-size: 12px; line-height: 1;
+            filter: drop-shadow(0 0 5px rgba(255, 224, 102, 0.8));
+            animation: starBeatZoom 2.1s ease-in-out infinite;
+        }
+
+        .toran { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; padding: 4px 10px 0; pointer-events: none; z-index: 12; }
+        .bulb { width: 9px; height: 13px; border-radius: 50% 50% 45% 45%; background: var(--gold-bright); box-shadow: 0 0 10px var(--gold); animation: bulbBlink 1.6s ease-in-out infinite alternate; }
+        .bulb:nth-child(2n) { background: var(--red); box-shadow: 0 0 10px var(--red); animation-delay: 0.35s; }
+        .bulb:nth-child(3n) { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); animation-delay: 0.7s; }
+        @keyframes bulbBlink { 0% { opacity: 0.4; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.12); } }
+
+        .sound-fab {
+            position: fixed; top: 18px; right: 12px; z-index: 50; width: 38px; height: 38px; border-radius: 50%;
+            border: 1px solid var(--border-gold); background: rgba(14, 14, 24, 0.92); color: var(--gold-bright);
+            font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+
+        .app-shell {
+            position: relative; z-index: 5; width: 100%; max-width: 560px; margin: 0 auto;
+            padding: 28px 14px 48px; display: flex; flex-direction: column; align-items: center; gap: 18px;
+        }
+
+        .gif-pack-img { display: inline-flex; align-items: center; justify-content: center; pointer-events: none; user-select: none; }
+        .gif-pack-img svg { width: 100%; height: 100%; overflow: visible; }
+        .gif-blink-a { animation: gifBlinkA 1.2s steps(2, start) infinite; }
+        .gif-blink-b { animation: gifBlinkA 1.2s steps(2, start) infinite 0.6s; }
+        .gif-pulse-soft { animation: gifPulseSoft 2.1s ease-in-out infinite; transform-origin: center; }
+        .gif-float-bob { animation: gifFloatBob 2.6s ease-in-out infinite; transform-origin: center; }
+        .gif-spin-glow { animation: gifSpinGlow 4.5s linear infinite; transform-origin: center; }
+        @keyframes gifBlinkA { 0%, 100% { opacity: 0.22; } 50% { opacity: 1; } }
+        @keyframes gifPulseSoft { 0%, 100% { transform: scale(0.92); } 50% { transform: scale(1.1); } }
+        @keyframes gifFloatBob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
+        @keyframes gifSpinGlow { to { transform: rotate(360deg); } }
+
+        .gif-stage-side { position: absolute; width: 48px; height: 48px; z-index: 25; pointer-events: none; }
+        .gif-stage-side.left-top { top: 82px; left: 12px; }
+        .gif-stage-side.right-top { top: 82px; right: 12px; }
+        .gif-stage-side.left-bot { bottom: 52px; left: 12px; }
+        .gif-stage-side.right-bot { bottom: 52px; right: 12px; }
+
+        .gif-strip-banner { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+        .gif-mini-slot { width: 34px; height: 34px; }
+        .gif-ribbon-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; }
+        .gif-ribbon-slot { width: 112px; height: 58px; }
+
+        .node-gif-badge {
+            position: relative; width: 28px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 999px; background: rgba(8, 10, 22, 0.85); border: 1.2px solid rgba(255, 224, 102, 0.85);
+            box-shadow: 0 0 8px rgba(255, 224, 102, 0.45);
+        }
+
+        .royal-hero-banner {
+            width: 100%; position: relative; text-align: center;
+            padding: 18px 14px 16px; border-radius: 24px;
+            background:
+                linear-gradient(135deg, rgba(252, 196, 25, 0.2), rgba(255, 77, 109, 0.2), rgba(102, 217, 232, 0.16)),
+                radial-gradient(circle at 50% 0%, rgba(255, 224, 102, 0.28), rgba(10, 12, 24, 0.95) 76%);
+            border: 1.5px solid rgba(255, 224, 102, 0.65);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), 0 0 26px rgba(252, 196, 25, 0.28);
+            overflow: visible;
+        }
+        .royal-hero-banner::before {
+            content: ""; position: absolute; inset: 0; border-radius: 24px;
+            background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
+            transform: translateX(-120%); animation: royalShimmer 4.5s ease-in-out infinite; pointer-events: none;
+        }
+        @keyframes royalShimmer { 0%, 100% { transform: translateX(-120%); } 50% { transform: translateX(120%); } }
+        .royal-en-title {
+            font-family: 'Poppins', sans-serif; font-weight: 700;
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            background: linear-gradient(90deg, #ffe066, #ffffff, #ff4d6d, #66d9e8, #ffe066);
+            background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+            animation: textFlow 5.5s linear infinite;
+        }
+        .royal-en-happy { font-size: clamp(1.22rem, 4.9vw, 1.72rem); letter-spacing: 2.2px; line-height: 1.05; }
+        .royal-en-newyear { font-size: clamp(1.48rem, 6.2vw, 2.24rem); letter-spacing: 1.4px; line-height: 1.12; }
+        .royal-hi-title {
+            margin-top: 7px; font-size: clamp(1.08rem, 4.4vw, 1.54rem); font-weight: 700; color: #fff3bf;
+            text-shadow: 0 0 16px rgba(255, 77, 109, 0.65), 0 2px 6px rgba(0, 0, 0, 0.92);
+            display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+        }
+        @keyframes textFlow { 0% { background-position: 0% center; } 100% { background-position: 220% center; } }
+        .hero-gift-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .hero-sash-slot { width: 64px; height: 46px; flex-shrink: 0; }
+
+        .penta-stage {
+            position: relative; width: 100%; height: 624px; border-radius: 28px;
+            background: linear-gradient(165deg, rgba(252, 196, 25, 0.12), rgba(102, 217, 232, 0.07) 48%, rgba(255, 77, 109, 0.14)), radial-gradient(circle at 50% 50%, rgba(255, 77, 109, 0.2), rgba(5, 7, 16, 0.97) 76%);
+            border: 1.5px solid var(--border-gold); box-shadow: 0 24px 56px rgba(0, 0, 0, 0.8), 0 0 32px color-mix(in srgb, var(--active-accent) 40%, transparent);
+            overflow: visible; perspective: 1200px;
+            transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+        .penta-stage.finale-pulse { box-shadow: 0 0 42px rgba(255, 224, 102, 0.7), 0 0 70px rgba(255, 77, 109, 0.55); }
+
+        .replay-chip {
+            position: absolute; top: 14px; left: 50%; transform: translateX(-50%) translateY(-6px);
+            z-index: 48; display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--gold-bright);
+            background: rgba(10, 12, 24, 0.94); color: var(--gold-bright);
+            font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+            box-shadow: 0 0 16px rgba(252, 196, 25, 0.42);
+            opacity: 0; pointer-events: none; transition: opacity 0.35s ease, transform 0.35s ease, background 0.2s ease;
+        }
+        .replay-chip.visible { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+        .replay-chip:hover { background: rgba(252, 196, 25, 0.22); }
+
+        .effect-pill {
+            position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+            z-index: 32; pointer-events: none; padding: 3px 12px; border-radius: 999px;
+            background: rgba(8, 10, 22, 0.84); border: 1px solid rgba(255, 224, 102, 0.45);
+            color: var(--gold-bright); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .speed-addon-bar {
+            position: absolute; bottom: 42px; right: 14px; z-index: 34;
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 8px; border-radius: 999px;
+            background: rgba(8, 10, 22, 0.88); border: 1px solid rgba(102, 217, 232, 0.55);
+            color: #fff; font-size: 0.68rem; font-weight: 700;
+        }
+        @media (max-width: 440px) {
+            .speed-addon-bar { right: 50%; transform: translateX(50%); bottom: 40px; }
+        }
+        .speed-addon-btn {
+            border: 1px solid rgba(255, 224, 102, 0.45); background: rgba(252, 196, 25, 0.14);
+            color: var(--gold-bright); border-radius: 999px; padding: 2px 6px; font-size: 0.66rem;
+            font-weight: 700; cursor: pointer;
+        }
+        .speed-addon-btn.active { background: var(--gold-bright); color: #09090d; }
+        .speed-addon-slider { width: 58px; accent-color: var(--cyan); cursor: pointer; }
+
+        .corner-circle {
+            position: absolute; width: 54px; height: 54px; z-index: 6; pointer-events: none;
+            display: flex; align-items: center; justify-content: center;
+            filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cc, #ffe066) 60%, transparent));
+        }
+        .corner-circle::before, .corner-circle::after {
+            content: ""; position: absolute; inset: 3px;
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            border: 2.2px dashed var(--cc, #ffe066);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.12), rgba(6, 8, 18, 0.92) 78%);
+        }
+        .corner-circle::before { animation: rathOctSpinCW 4.6s linear infinite; }
+        .corner-circle::after { inset: 8px; border-style: solid; border-width: 1.4px; opacity: 0.85; animation: rathOctSpinACW 3.2s linear infinite; }
+        .corner-circle .cc-inner { position: relative; z-index: 2; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+        .cc-tl { top: 14px; left: 14px; --cc: #ffe066; }
+        .cc-tr { top: 14px; right: 14px; --cc: #66d9e8; }
+        .cc-bl { bottom: 16px; left: 14px; --cc: #b197fc; }
+        .cc-br { bottom: 16px; right: 14px; --cc: #38d9a9; }
+        @keyframes rathOctSpinCW { to { transform: rotate(360deg); } }
+        @keyframes rathOctSpinACW { to { transform: rotate(-360deg); } }
+
+        .gap-big-chariot-wheel {
+            position: absolute; width: 52px; height: 52px; margin-left: -26px; margin-top: -26px;
+            border-radius: 50%; z-index: 15; pointer-events: none;
+            display: flex; align-items: center; justify-content: center;
+            border: 2.5px double color-mix(in srgb, var(--w-color, #ffe066) 90%, #fff 10%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(5, 6, 14, 0.65) 74%, transparent 100%);
+            box-shadow: 0 0 10px var(--w-color, #ffe066);
+            animation: var(--w-anim, spinCW 4.2s linear infinite);
+        }
+        .gap-big-chariot-wheel::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--w-color, #ffe066); z-index: 2; }
+        .gbc-0 { --w-color: #ffe066; --w-anim: spinCW 4.2s linear infinite; }
+        .gbc-1 { --w-color: #66d9e8; --w-anim: spinACW 4.6s linear infinite; }
+        .gbc-2 { --w-color: #b197fc; --w-anim: spinCW 4.9s linear infinite; }
+        .gbc-3 { --w-color: #38d9a9; --w-anim: spinACW 3.9s linear infinite; }
+
+        .wheel-top-star {
+            position: absolute; width: 30px; height: 30px; margin-left: -15px; margin-top: -45px;
+            z-index: 22; pointer-events: none; display: flex; align-items: center; justify-content: center;
+        }
+        .wheel-top-star svg { width: 100%; height: 100%; overflow: visible; }
+        .wts-0 svg { animation: starFlipPulse 2.6s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(255, 224, 102, 0.75)); }
+        .wts-1 svg { animation: starOrbitPendulum 3.1s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(102, 217, 232, 0.75)); }
+        .wts-2 svg { animation: starStrobeSpin 2.2s linear infinite; filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.75)); }
+        .wts-3 svg { animation: starBeatZoom 1.9s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(56, 217, 169, 0.75)); }
+
+        @keyframes starFlipPulse { 0%, 100% { transform: rotate(0deg) scale(0.9); } 50% { transform: rotate(180deg) scale(1.32); } }
+        @keyframes starOrbitPendulum { 0%, 100% { transform: rotate(-42deg) scale(0.98); } 50% { transform: rotate(42deg) scale(1.28); } }
+        @keyframes starStrobeSpin { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.24); } 100% { transform: rotate(360deg) scale(1); } }
+        @keyframes starBeatZoom { 0%, 100% { transform: scale(0.86) rotate(-14deg); } 50% { transform: scale(1.36) rotate(26deg); } }
+
+        .orbit-ring-guide {
+            position: absolute; left: 50%; top: 50%; width: 320px; height: 320px; margin: -160px 0 0 -160px;
+            border-radius: 50%; border: 1.5px dashed rgba(255, 224, 102, 0.34); pointer-events: none; z-index: 2;
+            transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1), border-radius 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.8s ease;
+        }
+        .orbit-ring-guide.morph-diamond { border-radius: 14px; transform: rotate(45deg) scale(0.86); border-color: rgba(102, 217, 232, 0.65); }
+        .orbit-ring-guide.morph-octagon { border-radius: 0; clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); border-color: rgba(255, 77, 109, 0.72); }
+        .orbit-ring-guide.morph-star { border-radius: 0; clip-path: polygon(50% 0%, 63% 34%, 100% 38%, 72% 62%, 82% 100%, 50% 78%, 18% 100%, 28% 62%, 0% 38%, 37% 34%); border-color: rgba(255, 224, 102, 0.82); }
+        .orbit-ring-guide.morph-hexagon { border-radius: 0; clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%); border-color: rgba(56, 217, 169, 0.72); }
+        .orbit-ring-guide.morph-lotus { border-radius: 0; clip-path: polygon(50% 2%, 74% 26%, 98% 50%, 74% 74%, 50% 98%, 26% 74%, 2% 50%, 26% 26%); border-color: rgba(177, 151, 252, 0.75); }
+
+        .energy-web { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; opacity: 0.72; }
+        .energy-line { stroke: url(#webGrad); stroke-width: 1.7; stroke-dasharray: 6 6; animation: dashFlow 5s linear infinite; }
+        @keyframes dashFlow { to { stroke-dashoffset: -48; } }
+
+        .chariot-wheel {
+            position: absolute; width: var(--w-size, 26px); height: var(--w-size, 26px); border-radius: 50%;
+            z-index: 16; pointer-events: none; display: flex; align-items: center; justify-content: center;
+            border: 2px dashed color-mix(in srgb, var(--w-color, #ffe066) 88%, #fff 12%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(5, 6, 14, 0.5) 72%, transparent 100%);
+            animation: var(--w-anim, spinCW 5s linear infinite);
+        }
+        .chariot-wheel::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--w-color, #ffe066); z-index: 2; }
+        .chariot-spoke { position: absolute; top: 50%; left: 50%; width: calc(var(--w-size, 26px) - 6px); height: 1.7px; margin: -0.85px 0 0 calc((var(--w-size, 26px) - 6px) * -0.5); background: linear-gradient(90deg, transparent, var(--w-color, #ffe066), #fff, var(--w-color, #ffe066), transparent); }
+        .chariot-rim-dot { position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: #fff; }
+        .orbit-chariot-wheel {
+            position: absolute; width: var(--w-size, 42px); height: var(--w-size, 42px);
+            margin-left: calc(var(--w-size, 42px) * -0.5); margin-top: calc(var(--w-size, 42px) * -0.5);
+            z-index: 16; border-width: 2.5px; border-style: double;
+            box-shadow: 0 0 8px var(--w-color, #ffe066); animation: var(--w-anim, spinCW 4s linear infinite);
+        }
+        .ocw-0 { --w-size: 42px; --w-color: #ffe066; --w-anim: spinCW 3.8s linear infinite; }
+        .ocw-1 { --w-size: 42px; --w-color: #66d9e8; --w-anim: spinACW 4.1s linear infinite; }
+        .ocw-2 { --w-size: 42px; --w-color: #b197fc; --w-anim: spinCW 4.4s linear infinite; }
+        .ocw-3 { --w-size: 42px; --w-color: #38d9a9; --w-anim: spinACW 3.6s linear infinite; }
+
+        .mid-line-star { position: absolute; width: 58px; height: 58px; margin-left: -29px; margin-top: -29px; z-index: 5; pointer-events: none; filter: drop-shadow(0 0 9px rgba(255, 224, 102, 0.7)); }
+        .mid-line-star svg { width: 100%; height: 100%; overflow: visible; animation: spinCW 7s linear infinite; }
+        .mls-1 svg { animation-direction: reverse; }
+
+        .penta-star-wheel { position: absolute; width: var(--ps-size, 138px); height: var(--ps-size, 138px); margin-left: calc(var(--ps-size, 138px) * -0.5); margin-top: calc(var(--ps-size, 138px) * -0.5); z-index: 11; pointer-events: none; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 0 12px var(--ps-color, #ffe066)); transition: filter 0.35s ease; }
+        .penta-star-wheel.star-return-glow { filter: drop-shadow(0 0 28px #ffffff) drop-shadow(0 0 42px var(--ps-color, #ffe066)); }
+        .penta-star-svg { width: 100%; height: 100%; overflow: visible; animation: var(--ps-anim, spinCW 6.6s linear infinite); }
+        .psw-0 { --ps-size: 138px; --ps-color: #ffe066; --ps-anim: spinCW 6.8s linear infinite; }
+        .psw-1 { --ps-size: 138px; --ps-color: #66d9e8; --ps-anim: spinACW 7.2s linear infinite; }
+        .psw-2 { --ps-size: 138px; --ps-color: #ff4d6d; --ps-anim: spinCW 7.8s linear infinite; }
+        .psw-3 { --ps-size: 138px; --ps-color: #38d9a9; --ps-anim: spinACW 6.5s linear infinite; }
+        .center-penta-star { position: absolute; width: 162px; height: 162px; margin-left: -81px; margin-top: -81px; z-index: 12; pointer-events: none; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 0 16px rgba(255, 77, 109, 0.72)); }
+        .center-penta-star .penta-star-svg { animation: spinCW 9.5s linear infinite; }
+
+        .penta-stage.addon-turbo-cw .penta-star-wheel .penta-star-svg,
+        .penta-stage.addon-turbo-cw .orbit-chariot-wheel,
+        .penta-stage.addon-turbo-cw .gap-big-chariot-wheel { animation-duration: 1.15s !important; animation-direction: normal !important; }
+        .penta-stage.addon-turbo-ccw .penta-star-wheel .penta-star-svg,
+        .penta-stage.addon-turbo-ccw .orbit-chariot-wheel,
+        .penta-stage.addon-turbo-ccw .gap-big-chariot-wheel { animation-duration: 1.15s !important; animation-direction: reverse !important; }
+
+        .oct-node.addon-turbo-spin .octagon-wrap { animation: spinCW 1.1s linear infinite !important; }
+        .oct-node.addon-anti-turbo-spin .octagon-wrap { animation: spinACW 1.1s linear infinite !important; }
+        .oct-node.addon-shatter-morph .outer-circle,
+        .oct-node.addon-shatter-morph .bindi-ring,
+        .oct-node.addon-shatter-morph .inner-most-circle,
+        .oct-node.addon-shatter-morph .square {
+            clip-path: var(--shatter-clip, none) !important;
+            border-radius: var(--shatter-radius, 0px) !important;
+            transform: var(--shatter-transform, none) !important;
+            box-shadow: 0 0 22px #fff, 0 0 34px var(--c) !important;
+        }
+        .oct-node.addon-shatter-morph .octagon-wrap { animation: var(--shatter-spin, spinCW 2.4s linear infinite) !important; }
+        .oct-node.addon-restore-flash .magic-box { box-shadow: 0 0 30px var(--c), 0 0 48px rgba(255, 224, 102, 0.85) !important; border-radius: 50%; }
+
+        .shatter-fragments-layer { position: absolute; inset: 0; pointer-events: none; z-index: 9; overflow: hidden; }
+        .shatter-shard {
+            position: absolute; left: 50%; top: 50%;
+            width: 56px; height: 56px; margin: -28px 0 0 -28px;
+            border: 1.8px solid var(--shard-color, #ffe066);
+            background: radial-gradient(circle, color-mix(in srgb, var(--shard-color, #ffe066) 32%, transparent), transparent 78%);
+            box-shadow: 0 0 12px var(--shard-color, #ffe066);
+            opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg);
+            transition: transform 0.75s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.55s ease, clip-path 0.65s ease;
+        }
+        .penta-stage.shatter-active .shatter-shard {
+            opacity: 0.92;
+            clip-path: var(--shard-clip, polygon(50% 0%, 100% 60%, 22% 100%));
+            transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--sc, 1)) rotate(var(--rot, 45deg));
+        }
+
+        .unity-merge-overlay {
+            position: absolute; inset: 0; z-index: 38; pointer-events: none; border-radius: 28px;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0.35);
+            transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 1.35, 0.36, 1);
+            background: radial-gradient(circle at 50% 50%, rgba(255, 77, 109, 0.28), rgba(4, 5, 12, 0.92) 78%);
+        }
+        .penta-stage.unity-merging .unity-merge-overlay { opacity: 1; transform: scale(1); }
+        .unity-grand-circle {
+            width: min(350px, 84vw); height: min(350px, 84vw); border-radius: 50%; border: 5px solid var(--gold-bright);
+            box-shadow: 0 0 24px rgba(255, 224, 102, 0.55);
+            background: radial-gradient(circle at 50% 45%, rgba(255, 77, 109, 0.25), rgba(10, 12, 26, 0.96) 76%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+            animation: unityAuraPulse 1.6s ease-in-out infinite alternate;
+        }
+        @keyframes unityAuraPulse { from { transform: scale(0.97) rotate(-2deg); } to { transform: scale(1.04) rotate(2deg); } }
+        .unity-hi { font-size: clamp(1.2rem, 4.6vw, 1.68rem); font-weight: 700; color: var(--gold-bright); line-height: 1.3; margin-top: 6px; }
+        .unity-en { font-family: 'Poppins', sans-serif; font-size: clamp(1.18rem, 4.4vw, 1.56rem); font-weight: 700; color: #fff; margin-top: 4px; }
+        .unity-yr { font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 700; color: var(--rose-accent); letter-spacing: 3px; margin-top: 4px; }
+        .penta-stage.unity-merging .oct-node,
+        .penta-stage.unity-merging .penta-star-wheel,
+        .penta-stage.unity-merging .center-penta-star,
+        .penta-stage.unity-merging .orbit-chariot-wheel,
+        .penta-stage.unity-merging .mid-line-star,
+        .penta-stage.unity-merging .corner-circle,
+        .penta-stage.unity-merging .gap-big-chariot-wheel,
+        .penta-stage.unity-merging .wheel-top-star,
+        .penta-stage.unity-merging .gif-stage-side { opacity: 0.08 !important; transform: scale(0.18) !important; }
+
+        .hny-overlay {
+            position: absolute; inset: 0; z-index: 24; pointer-events: none; border-radius: 28px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0.6) rotateX(25deg);
+            transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            background: radial-gradient(circle at 50% 48%, rgba(255, 77, 109, 0.24), rgba(4, 5, 12, 0.88) 76%);
+            text-align: center; padding: 16px;
+        }
+        .penta-stage.show-hny .hny-overlay { opacity: 1; transform: scale(1) rotateX(0deg); }
+        .hny-main { font-size: clamp(1.9rem, 7.2vw, 3rem); font-weight: 700; line-height: 1.15; background: linear-gradient(90deg, #ffe066, #ff4d6d, #66d9e8, #ffe066); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hny-year { font-family: 'Poppins', sans-serif; font-size: clamp(2.1rem, 8vw, 3.3rem); font-weight: 700; color: var(--gold-bright); letter-spacing: 3px; }
+        .hny-sub { margin-top: 8px; font-size: 0.9rem; color: #fff; opacity: 0.9; }
+        .penta-stage.show-hny .oct-node { opacity: 0.14; transform: scale(0.55); }
+
+        .oct-node {
+            position: absolute; width: 96px; height: 96px; cursor: pointer;
+            left: 50%; top: 50%; margin-left: -48px; margin-top: -48px;
+            transform-style: preserve-3d; transition: opacity 0.45s ease, filter 0.3s ease;
+        }
+        .oct-node.is-active { filter: none; box-shadow: 0 0 18px rgba(255, 224, 102, 0.55); border-radius: 50%; }
+        .oct-node.return-glow-pulse .magic-box { box-shadow: 0 0 28px #ffffff, 0 0 42px var(--c); border-radius: 50%; transition: box-shadow 0.35s ease; }
+
+        .oct-node.is-front-circle {
+            left: 50% !important; top: 50% !important; z-index: 42 !important; opacity: 1 !important;
+            animation: circleWobbleToScreen 2.2s cubic-bezier(0.22, 0.92, 0.32, 1) forwards;
+        }
+        .oct-node.is-front-circle.is-stuck-screen { animation: frontSpinGentle 7.5s linear infinite !important; }
+        .oct-node.is-front-circle.is-returning { animation: circleReturnToOrigin 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+        .oct-node.is-front-circle.is-stuck-screen .heart-content,
+        .oct-node.is-front-circle.is-stuck-screen .emoji-badge { animation: counterSpinGentle 7.5s linear infinite !important; }
+        .oct-node.is-front-circle .magic-box {
+            background: radial-gradient(circle, rgba(8, 10, 22, 0.99) 56%, color-mix(in srgb, var(--c) 35%, #04050d) 100%);
+            border-radius: 50%; box-shadow: 0 0 28px var(--c);
+        }
+        .oct-node.is-front-circle .node-photo { width: 40px; height: 40px; border-width: 2px; }
+        .oct-node.is-front-circle .sms-tag { font-size: 0.44rem; }
+        .oct-node.is-front-circle .sms-msg { font-size: 0.42rem; line-height: 1.25; }
+
+        @keyframes circleWobbleToScreen {
+            0%   { transform: translate3d(var(--star-lift-x, var(--orig-dx, 0px)), var(--star-lift-y, var(--orig-dy, 0px)), 0px) scale(0.96) rotate(0deg); }
+            25%  { transform: translate3d(var(--dx, -38px), var(--dy, -22px), 65px) scale(1.22) rotate(95deg); }
+            55%  { transform: translate3d(calc(var(--dx, -38px) * -0.5), calc(var(--dy, -22px) * 0.5), 165px) scale(1.68) rotate(215deg); }
+            85%  { transform: translate3d(0, -10px, 285px) scale(2.14) rotate(320deg); }
+            100% { transform: translate3d(0, -8px, 315px) scale(2.08) rotate(360deg); }
+        }
+        @keyframes frontSpinGentle { 0% { transform: translate3d(0, -8px, 315px) scale(2.08) rotate(0deg); } 100% { transform: translate3d(0, -8px, 315px) scale(2.08) rotate(360deg); } }
+        @keyframes counterSpinGentle { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+        @keyframes circleReturnToOrigin { 0% { transform: translate3d(0, -8px, 315px) scale(2.08) rotate(0deg); } 100% { transform: translate3d(var(--star-drop-x, var(--ret-x, 0px)), var(--star-drop-y, var(--ret-y, 0px)), 0px) scale(1) rotate(0deg); } }
+
+        .node-0 { --c: var(--gold); --wheel-anim: spinCW 4.2s linear infinite; --ring-anim: spinACW 8s linear infinite; z-index: 14; }
+        .node-1 { --c: var(--cyan); --wheel-anim: spinACW 5.2s linear infinite; --ring-anim: spinCW 10s linear infinite; z-index: 14; }
+        .node-2 { --c: var(--purple); --wheel-anim: wheelPulse 2.4s ease-in-out infinite; --ring-anim: spinACW 12s linear infinite; z-index: 14; }
+        .node-3 { --c: var(--mint); --wheel-anim: spinCW 2.4s linear infinite; --ring-anim: spinACW 6.5s linear infinite; z-index: 14; }
+        .node-4 { --c: var(--rose-accent); --wheel-anim: wheelFlip 4.8s ease-in-out infinite; --ring-anim: spinCW 7.5s linear infinite; width: 108px; height: 108px; margin-left: -54px; margin-top: -54px; z-index: 20; }
+
+        .magic-box { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: none; }
+        .octagon-wrap { position: absolute; inset: 0; animation: var(--ring-anim); z-index: 4; transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+        .square { position: absolute; inset: 0; border: 4.5px solid var(--c); box-shadow: 0 0 12px var(--c); transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.85s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+        .square.sq2 { transform: rotate(45deg); opacity: 0.92; }
+        .outer-circle { position: absolute; inset: -3px; border: 2.5px dashed var(--c); border-radius: 50%; transition: border-radius 0.85s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+        .bindi-ring { position: absolute; inset: 5px; border: 4px dotted rgba(255, 255, 255, 0.88); border-radius: 50%; z-index: 5; transition: border-radius 0.85s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+        .inner-most-circle { position: absolute; inset: 16%; border: 2.2px solid var(--c); border-radius: 50%; background: radial-gradient(circle, rgba(8, 10, 22, 0.94) 55%, rgba(5, 6, 14, 0.98) 100%); z-index: 6; transition: border-radius 0.85s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        .shape-0 .square { border-radius: 50%; }
+        .shape-1 .square.sq1 { transform: rotate(45deg) scale(0.86); border-radius: 10%; }
+        .shape-2 .square.sq1 { clip-path: polygon(50% 6%, 96% 92%, 4% 92%); }
+        .shape-3 .square.sq1 { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%); }
+        .shape-4 .square.sq1 { clip-path: polygon(50% 0%, 64% 34%, 100% 38%, 72% 62%, 82% 100%, 50% 78%, 18% 100%, 28% 62%, 0% 38%, 36% 34%); }
+        .shape-5 .square.sq1 { clip-path: polygon(50% 2%, 72% 28%, 98% 50%, 72% 72%, 50% 98%, 28% 72%, 2% 50%, 28% 28%); }
+        .shape-6 .square.sq1 { border-radius: 50%; border-style: dashed; }
+        .shape-7 .square.sq1 { border-radius: 50%; border-width: 7px; }
+        .shape-8 .square.sq1 { clip-path: polygon(10% 20%, 90% 10%, 80% 90%, 20% 80%); }
+        .shape-9 .square.sq1 { border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; }
+        .shape-10 .square.sq1 { clip-path: polygon(50% 0%, 92% 45%, 50% 100%, 8% 45%); }
+        .shape-11 .square.sq1 { clip-path: polygon(30% 6%, 70% 6%, 86% 32%, 94% 94%, 6% 94%, 14% 32%); }
+        .shape-12 .square.sq1 { clip-path: polygon(50% 4%, 85% 60%, 65% 96%, 35% 96%, 15% 60%); }
+        .shape-13 .square.sq1 { border-radius: 50%; border-style: dotted; }
+        .shape-14 .square.sq1 { clip-path: polygon(0% 50%, 50% 0%, 100% 50%, 82% 50%, 50% 18%, 18% 50%); }
+        .shape-15 .square.sq1 { clip-path: polygon(35% 0%, 65% 0%, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0% 65%, 0% 35%, 35% 35%); }
+        .shape-16 .square.sq1 { clip-path: polygon(50% 8%, 95% 90%, 5% 90%); transform: scale(0.92); }
+        .shape-17 .square.sq1 { clip-path: polygon(0% 45%, 25% 25%, 50% 55%, 75% 25%, 100% 45%, 100% 85%, 0% 85%); }
+        .shape-18 .square.sq1 { border-radius: 50%; box-shadow: inset 0 0 12px var(--c), 0 0 16px var(--c); }
+        .shape-19 .square.sq1 { clip-path: polygon(10% 85%, 20% 35%, 38% 55%, 50% 12%, 62% 55%, 80% 35%, 90% 85%); }
+        .shape-octagon .square.sq1 { clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); }
+
+        .oct-node.morph-break .outer-circle, .oct-node.morph-break .bindi-ring, .oct-node.morph-break .inner-most-circle, .oct-node.morph-break .square { border-radius: var(--morph-radius, 0px); clip-path: var(--morph-clip, none); transform: var(--morph-transform, none); }
+        .oct-node.morph-reverse .outer-circle, .oct-node.morph-reverse .bindi-ring, .oct-node.morph-reverse .inner-most-circle, .oct-node.morph-reverse .square { border-radius: 50%; clip-path: none; transform: none; }
+
+        .mini-wheel-ring { position: absolute; inset: -10px; border-radius: 50%; pointer-events: none; z-index: 12; animation: var(--wheel-anim); }
+        .inner-spark-ring { position: absolute; inset: 12%; border-radius: 50%; border: 1.5px dotted color-mix(in srgb, var(--c) 75%, #fff 25%); animation: spinACW 6.5s linear infinite; pointer-events: none; z-index: 7; }
+        .mini-spoke { position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; border: 1.8px solid #fff; background: radial-gradient(circle, var(--c) 35%, transparent 45%); }
+        .node-4 .mini-wheel-ring { inset: -12px; border: 2px dashed rgba(255, 224, 102, 0.9); }
+        .node-4 .mini-spoke { width: 14px; height: 14px; margin: -7px; border-color: var(--gold-bright); }
+
+        .emoji-badge { position: absolute; top: -12px; left: 50%; margin-left: -10px; font-size: 19px; z-index: 30; pointer-events: none; }
+        .node-4 .emoji-badge { font-size: 22px; top: -14px; margin-left: -11px; }
+        .heart-content { position: absolute; inset: 15%; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; pointer-events: none; gap: 2px; padding: 2px; text-align: center; }
+        .big-heart { display: none; }
+        .node-photo { display: none; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid var(--text-accent, #ffe066); box-shadow: 0 0 8px rgba(0, 0, 0, 0.9); }
+        .oct-node.has-photo .node-photo { display: block; }
+        .text-overlay { position: relative; text-align: center; width: 100%; padding: 0 2px; z-index: 101; }
+        .sms-tag { margin: 0; font-family: 'Poppins', sans-serif; font-size: 0.43rem; font-weight: 700; color: var(--text-accent, #ffe066); text-shadow: 0 1px 4px #000; letter-spacing: 0.2px; }
+        .sms-msg { margin: 1px 0 0; font-size: 0.41rem; font-weight: 700; color: #ffffff; text-shadow: 0 1px 4px #000; line-height: 1.12; word-break: break-word; }
+        .node-4 .sms-tag { font-size: 0.47rem; }
+        .node-4 .sms-msg { font-size: 0.45rem; }
+
+        .timing-card, .greeting-card, .form-card { position: relative; width: 100%; background: var(--panel); border: 1.5px solid color-mix(in srgb, var(--active-accent) 42%, var(--border-gold)); border-radius: 24px; padding: 18px 16px; text-align: center; overflow: visible; }
+        .advance-badge { display: inline-block; padding: 6px 18px; border-radius: 999px; background: linear-gradient(135deg, rgba(252, 196, 25, 0.25), rgba(255, 77, 109, 0.25)); border: 1px solid var(--gold); color: var(--gold-bright); font-size: 1.02rem; font-weight: 700; }
+        .advance-sentence { margin: 0 0 12px; font-size: 0.96rem; line-height: 1.55; }
+        .year-progress { width: 100%; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-bottom: 12px; }
+        .year-progress-fill { height: 100%; width: 97%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--cyan), var(--rose-accent)); }
+        .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .cd-box { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(252, 196, 25, 0.3); border-radius: 14px; padding: 10px 4px; }
+        .cd-num { font-family: 'Poppins', sans-serif; font-size: 1.38rem; font-weight: 700; color: var(--gold-bright); }
+        .cd-unit { font-size: 0.76rem; color: rgba(248, 249, 250, 0.84); }
+        .shubh { margin: 0 0 10px; font-size: clamp(1.24rem, 4.4vw, 1.54rem); color: var(--gold-bright); }
+        .msg-text { margin: 0; font-size: 1.08rem; line-height: 1.72; white-space: pre-line; min-height: 68px; color: #fff; }
+        .quote-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+        .q-btn { background: rgba(252, 196, 25, 0.16); border: 1px solid var(--border-gold); color: var(--gold-bright); border-radius: 999px; padding: 6px 14px; font-weight: 700; cursor: pointer; }
+        .sender-badge { display: inline-block; margin-top: 14px; padding: 6px 18px; border-radius: 999px; background: rgba(252, 196, 25, 0.16); border: 1px solid var(--border-gold); color: var(--gold-bright); font-weight: 700; }
+
+        .actions { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+        .btn { width: 100%; padding: 13px 16px; border-radius: 999px; border: none; font-family: inherit; font-size: 1.02rem; font-weight: 700; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-gold { background: linear-gradient(135deg, var(--gold-deep), var(--gold), var(--gold-bright)); color: #09090d; }
+        .btn-outline { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1.5px solid var(--border-gold); }
+        .btn-wa { background: linear-gradient(135deg, var(--green-dark), var(--green)); color: #fff; }
+
+        .form-card { display: none; text-align: left; }
+        .form-card.open { display: block; }
+        .form-card label { display: block; margin: 8px 0 4px; color: var(--gold-bright); font-size: 0.9rem; font-weight: 700; }
+        .form-card input, .form-card select, .form-card textarea { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border-gold); background: rgba(0, 0, 0, 0.78); color: #fff; font-family: inherit; }
+
+        .preset-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+        .preset-chip { border: 1px solid rgba(252, 196, 25, 0.45); background: rgba(255, 255, 255, 0.06); color: #ffe066; border-radius: 999px; padding: 5px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+
+        .listing-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .listing-controls { display: flex; align-items: center; gap: 6px; }
+        .mini-act-btn { border: 1px solid var(--border-gold); background: rgba(252, 196, 25, 0.16); color: var(--gold-bright); border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+        .listing-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .listing-row { display: grid; grid-template-columns: 32px 118px 56px 1fr auto auto; gap: 5px; align-items: center; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(252, 196, 25, 0.25); border-radius: 12px; padding: 7px; }
+        @media (max-width: 520px) { .listing-row { grid-template-columns: 28px 1fr 64px auto; } .listing-row .rel-select { grid-column: 1 / -1; } }
+        .listing-idx { text-align: center; font-weight: 700; color: var(--cyan); font-size: 0.82rem; }
+        .listing-row select, .listing-row input[type="text"] { padding: 7px 8px; font-size: 0.84rem; }
+        .photo-pick-label { display: inline-flex; align-items: center; gap: 4px; padding: 7px 8px; border-radius: 9px; border: 1px dashed var(--gold); background: rgba(252, 196, 25, 0.14); color: var(--gold-bright); font-size: 0.72rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .photo-pick-label input { display: none; }
+        .photo-thumb { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold-bright); display: none; }
+        .photo-thumb.show { display: inline-block; }
+        .row-del-btn { width: 30px; height: 32px; border-radius: 9px; border: 1px solid rgba(255, 77, 109, 0.55); background: rgba(255, 77, 109, 0.16); color: #ff8fa3; font-weight: 700; cursor: pointer; }
+
+        .form-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(16, 16, 26, 0.96); color: var(--gold-bright); border: 1px solid var(--gold); border-radius: 999px; padding: 10px 18px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 300; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @keyframes spinCW { to { transform: rotate(360deg); } }
+        @keyframes spinACW { to { transform: rotate(-360deg); } }
+        @keyframes wheelPulse { 0%, 100% { transform: scale(0.94) rotate(0deg); } 50% { transform: scale(1.08) rotate(180deg); } }
+        @keyframes wheelFlip { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(-180deg) scale(1.06); } 100% { transform: rotate(-360deg) scale(1); } }
+        @keyframes starBeatZoom { 0%, 100% { transform: scale(0.88); } 50% { transform: scale(1.22); } }
+    </style>
+</head>
+<body>
+    <div class="screen-ant-crawl" aria-hidden="true"></div>
+    <div class="edge-wheels-layer" id="edge-wheels-layer" aria-hidden="true"></div>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <div class="toran" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <button type="button" class="sound-fab" id="sound-fab" aria-label="साउंड चालू/बंद">🔊</button>
+
+    <main class="app-shell">
+        <header class="royal-hero-banner" aria-label="नव वर्ष 2027 शुभकामना">
+            <div class="hero-gift-row">
+                <div class="gif-pack-img hero-sash-slot" data-gif-id="0" aria-hidden="true"></div>
+                <div>
+                    <div class="royal-en-title">
+                        <span class="royal-en-happy">✨ Happy</span>
+                        <span class="royal-en-newyear">New Year 2027 ✨</span>
+                    </div>
+                    <div class="royal-hi-title">🎊 आपको नव वर्ष की हार्दिक शुभकामनाएँ 🥳</div>
+                </div>
+                <div class="gif-pack-img hero-sash-slot" data-gif-id="1" aria-hidden="true"></div>
+            </div>
+        </header>
+
+        <section class="penta-stage" id="penta-stage" aria-label="नव वर्ष 2027">
+            <button type="button" class="replay-chip" id="replay-chip" title="सर्कल एनीमेशन दोबारा देखें">↻ दोबारा देखें</button>
+            <div class="effect-pill" id="effect-pill">इफेक्ट 1/20: वृत्त</div>
+
+            <div class="speed-addon-bar" id="speed-addon-bar" aria-label="स्पीड नियंत्रण">
+                <button type="button" class="speed-addon-btn" id="spd-slow" title="धीमी स्पीड">कम</button>
+                <button type="button" class="speed-addon-btn active" id="spd-auto" title="अपने-आप कम-अधिक">ऑटो</button>
+                <button type="button" class="speed-addon-btn" id="spd-fast" title="अधिक स्पीड">अधिक</button>
+                <input type="range" class="speed-addon-slider" id="spd-slider" min="0.25" max="2.6" step="0.05" value="1" title="स्पीड स्लाइडर">
+                <span id="spd-label">1.0x</span>
+            </div>
+
+            <div class="shatter-fragments-layer" id="shatter-fragments-layer" aria-hidden="true"></div>
+
+            <div class="gif-pack-img gif-stage-side left-top" data-gif-id="2" aria-hidden="true"></div>
+            <div class="gif-pack-img gif-stage-side right-top" data-gif-id="3" aria-hidden="true"></div>
+            <div class="gif-pack-img gif-stage-side left-bot" data-gif-id="4" aria-hidden="true"></div>
+            <div class="gif-pack-img gif-stage-side right-bot" data-gif-id="5" aria-hidden="true"></div>
+
+            <div class="corner-circle cc-tl" aria-hidden="true"><div class="cc-inner gif-pack-img" data-gif-id="6"></div></div>
+            <div class="corner-circle cc-tr" aria-hidden="true"><div class="cc-inner gif-pack-img" data-gif-id="7"></div></div>
+            <div class="corner-circle cc-bl" aria-hidden="true"><div class="cc-inner gif-pack-img" data-gif-id="8"></div></div>
+            <div class="corner-circle cc-br" aria-hidden="true"><div class="cc-inner gif-pack-img" data-gif-id="9"></div></div>
+
+            <div class="chariot-wheel gap-big-chariot-wheel gbc-0" data-chariot-spokes="12" aria-hidden="true"></div>
+            <div class="chariot-wheel gap-big-chariot-wheel gbc-1" data-chariot-spokes="12" aria-hidden="true"></div>
+            <div class="chariot-wheel gap-big-chariot-wheel gbc-2" data-chariot-spokes="12" aria-hidden="true"></div>
+            <div class="chariot-wheel gap-big-chariot-wheel gbc-3" data-chariot-spokes="12" aria-hidden="true"></div>
+
+            <div class="wheel-top-star wts-0" data-wts-color="#ffe066" aria-hidden="true"></div>
+            <div class="wheel-top-star wts-1" data-wts-color="#66d9e8" aria-hidden="true"></div>
+            <div class="wheel-top-star wts-2" data-wts-color="#ff4d6d" aria-hidden="true"></div>
+            <div class="wheel-top-star wts-3" data-wts-color="#38d9a9" aria-hidden="true"></div>
+
+            <div class="mid-line-star mls-0" data-mls-color="#ffe066" aria-hidden="true"></div>
+            <div class="mid-line-star mls-1" data-mls-color="#ff4d6d" aria-hidden="true"></div>
+            <div class="penta-star-wheel psw-0" data-ps-color="#ffe066" data-ps-accent="#ff4d6d" aria-hidden="true"></div>
+            <div class="penta-star-wheel psw-1" data-ps-color="#66d9e8" data-ps-accent="#b197fc" aria-hidden="true"></div>
+            <div class="penta-star-wheel psw-2" data-ps-color="#ff4d6d" data-ps-accent="#ffe066" aria-hidden="true"></div>
+            <div class="penta-star-wheel psw-3" data-ps-color="#38d9a9" data-ps-accent="#66d9e8" aria-hidden="true"></div>
+            <div class="center-penta-star" data-ps-color="#ff1111" data-ps-accent="#ffe066" aria-hidden="true"></div>
+
+            <div class="chariot-wheel orbit-chariot-wheel ocw-0" data-chariot-spokes="12" aria-hidden="true"></div>
+            <div class="chariot-wheel orbit-chariot-wheel ocw-1" data-chariot-spokes="12" aria-hidden="true"></div>
+            <div class="chariot-wheel orbit-chariot-wheel ocw-2" data-chariot-spokes="12" aria-hidden="true"></div>
+            <div class="chariot-wheel orbit-chariot-wheel ocw-3" data-chariot-spokes="12" aria-hidden="true"></div>
+
+            <div class="orbit-ring-guide" id="orbit-ring-guide" aria-hidden="true"></div>
+
+            <svg class="energy-web" viewBox="0 0 560 624" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="webGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fcc419" stop-opacity="0.78" />
+                        <stop offset="50%" stop-color="#ff4d6d" stop-opacity="0.92" />
+                        <stop offset="100%" stop-color="#66d9e8" stop-opacity="0.78" />
+                    </linearGradient>
+                </defs>
+                <line class="energy-line" id="wl-0" x1="92" y1="94" x2="280" y2="312" />
+                <line class="energy-line" id="wl-1" x1="468" y1="94" x2="280" y2="312" />
+                <line class="energy-line" id="wl-2" x1="92" y1="420" x2="280" y2="312" />
+                <line class="energy-line" id="wl-3" x1="468" y1="420" x2="280" y2="312" />
+            </svg>
+
+            <div class="unity-merge-overlay" id="unity-merge-overlay" aria-hidden="true">
+                <div class="unity-grand-circle">
+                    <div class="gif-pack-img gif-ribbon-slot" data-gif-id="15"></div>
+                    <div class="unity-hi">आपको नव वर्ष 2027 की हार्दिक शुभकामनाएँ</div>
+                    <div class="unity-en">Happy New Year 2027</div>
+                    <div class="unity-yr">2027</div>
+                </div>
+            </div>
+
+            <div class="hny-overlay" id="hny-overlay">
+                <div class="hny-main" id="hny-main-text">हैप्पी न्यू ईयर</div>
+                <div class="hny-year">2027</div>
+                <div class="hny-sub" id="hny-sub-text">Happy New Year 2027</div>
+            </div>
+
+            <div class="oct-node node-0" data-accent="#fcc419"><div class="magic-box"><div class="mini-wheel-ring" data-spokes="6"></div><div class="inner-spark-ring"></div><span class="emoji-badge">🎉</span><div class="octagon-wrap"><div class="square sq1"></div><div class="square sq2"></div><div class="outer-circle"></div></div><div class="bindi-ring"></div><div class="inner-most-circle"></div><div class="heart-content"><span class="node-gif-badge gif-pack-img" data-gif-id="10"></span><img class="node-photo" alt="सर्कल फ़ोटो"><div class="big-heart">❤</div><div class="text-overlay"><p class="sms-tag">आपके लिए</p><p class="sms-msg">शुभ नव वर्ष 2027</p></div></div></div></div>
+            <div class="oct-node node-1" data-accent="#66d9e8"><div class="magic-box"><div class="mini-wheel-ring" data-spokes="8"></div><div class="inner-spark-ring"></div><span class="emoji-badge">🪔</span><div class="octagon-wrap"><div class="square sq1"></div><div class="square sq2"></div><div class="outer-circle"></div></div><div class="bindi-ring"></div><div class="inner-most-circle"></div><div class="heart-content"><span class="node-gif-badge gif-pack-img" data-gif-id="11"></span><img class="node-photo" alt="सर्कल फ़ोटो"><div class="big-heart">❤</div><div class="text-overlay"><p class="sms-tag">आपके लिए</p><p class="sms-msg">सुख-शांति</p></div></div></div></div>
+            <div class="oct-node node-2" data-accent="#b197fc"><div class="magic-box"><div class="mini-wheel-ring" data-spokes="5"></div><div class="inner-spark-ring"></div><span class="emoji-badge">✨</span><div class="octagon-wrap"><div class="square sq1"></div><div class="square sq2"></div><div class="outer-circle"></div></div><div class="bindi-ring"></div><div class="inner-most-circle"></div><div class="heart-content"><span class="node-gif-badge gif-pack-img" data-gif-id="12"></span><img class="node-photo" alt="सर्कल फ़ोटो"><div class="big-heart">❤</div><div class="text-overlay"><p class="sms-tag">आपके लिए</p><p class="sms-msg">अपनापन</p></div></div></div></div>
+            <div class="oct-node node-3" data-accent="#38d9a9"><div class="magic-box"><div class="mini-wheel-ring" data-spokes="10"></div><div class="inner-spark-ring"></div><span class="emoji-badge">🌹</span><div class="octagon-wrap"><div class="square sq1"></div><div class="square sq2"></div><div class="outer-circle"></div></div><div class="bindi-ring"></div><div class="inner-most-circle"></div><div class="heart-content"><span class="node-gif-badge gif-pack-img" data-gif-id="13"></span><img class="node-photo" alt="सर्कल फ़ोटो"><div class="big-heart">❤</div><div class="text-overlay"><p class="sms-tag">आपके लिए</p><p class="sms-msg">सफलता</p></div></div></div></div>
+            <div class="oct-node node-4 is-active" data-accent="#ff4d6d"><div class="magic-box"><div class="mini-wheel-ring" data-spokes="12"></div><div class="inner-spark-ring"></div><span class="emoji-badge">🎊</span><div class="octagon-wrap"><div class="square sq1"></div><div class="square sq2"></div><div class="outer-circle"></div></div><div class="bindi-ring"></div><div class="inner-most-circle"></div><div class="heart-content"><span class="node-gif-badge gif-pack-img" data-gif-id="14"></span><img class="node-photo" alt="सर्कल फ़ोटो"><div class="big-heart">❤</div><div class="text-overlay"><p class="sms-tag">आपके लिए</p><p class="sms-msg">मुख्य शुभकामना</p></div></div></div></div>
+        </section>
+
+        <section class="timing-card">
+            <div class="gif-strip-banner" aria-hidden="true">
+                <div class="gif-pack-img gif-mini-slot" data-gif-id="16"></div>
+                <div class="advance-badge" id="advance-badge">आपको नव वर्ष 2027 की अग्रिम शुभकामनाएँ!</div>
+                <div class="gif-pack-img gif-mini-slot" data-gif-id="17"></div>
+            </div>
+            <p class="advance-sentence" id="advance-sentence">आपके नए साल के आगमन की गणना हो रही है...</p>
+            <div class="year-progress" aria-hidden="true"><div class="year-progress-fill" id="year-progress-fill"></div></div>
+            <div class="countdown-grid">
+                <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-unit">दिन</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-unit">घंटे</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-unit">मिनट</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-unit">सेकंड</div></div>
+            </div>
+        </section>
+
+        <section class="greeting-card">
+            <div class="gif-ribbon-bar" aria-hidden="true">
+                <div class="gif-pack-img gif-ribbon-slot" data-gif-id="18"></div>
+                <div class="gif-pack-img gif-mini-slot" data-gif-id="19"></div>
+            </div>
+            <h2 class="shubh" id="greeting-title">आपको शुभ नव वर्ष की हार्दिक शुभकामनाएँ</h2>
+            <p class="msg-text" id="msg-text"></p>
+            <div class="quote-nav">
+                <button type="button" class="q-btn" id="q-prev">◀ पिछली</button>
+                <span id="q-counter">1 / 18</span>
+                <button type="button" class="q-btn" id="q-random">🎲 रैंडम</button>
+                <button type="button" class="q-btn" id="q-next">अगली ▶</button>
+            </div>
+            <div class="sender-badge" id="sender-badge">✨ अष्टकोण परिवार की ओर से आपके लिए ✨</div>
+        </section>
+
+        <section class="actions">
+            <button type="button" class="btn btn-gold" id="toggle-form-btn">✍️ रिश्ता चुनें व व्यक्तिगत कार्ड बनाएं</button>
+            <a class="btn btn-wa" id="wa-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer">📲 WhatsApp पर व्यक्तिगत लिंक भेजें 👉</a>
+            <button type="button" class="btn btn-outline" id="copy-btn">📋 छोटा लिंक कॉपी करें</button>
+        </section>
+
+        <section class="form-card" id="form-card">
+            <label for="start-relation-select">1. रिश्ता चुनें (संबोधन, संदेश और सर्कल स्वतः उसी के अनुसार ढलेंगे)</label>
+            <select id="start-relation-select"></select>
+
+            <label for="sender-input">आपका नाम (प्रेषक)</label>
+            <input type="text" id="sender-input" placeholder="अपना नाम लिखें">
+            <label for="recipient-input">किसके लिए (रिश्ते के अनुसार स्वतः भर जाएगा — चाहें तो नाम लिखें)</label>
+            <input type="text" id="recipient-input" placeholder="जैसे: प्रिय मित्र / दीदी / भैया">
+            <label for="wish-cat-select">शायरी श्रेणी फ़िल्टर (वैकल्पिक)</label>
+            <select id="wish-cat-select"></select>
+            <label for="wish-select">चुने हुए रिश्ते की शुभकामना / शायरी चुनें</label>
+            <select id="wish-select"></select>
+            <label for="custom-msg">व्यक्तिगत संदेश / शायरी (रिश्ता चुनने पर स्वतः भर जाता है — चाहें तो बदलें)</label>
+            <textarea id="custom-msg" rows="4" placeholder="अपनी शुभकामनाएँ यहाँ लिखें..."></textarea>
+
+            <div class="preset-strip" aria-label="त्वरित रिश्ता प्रीसेट">
+                <button type="button" class="preset-chip" data-preset="love">💑 प्रेमी-प्रेमिका</button>
+                <button type="button" class="preset-chip" data-preset="spouse">💍 पति-पत्नी</button>
+                <button type="button" class="preset-chip" data-preset="friend">🤝 दोस्त</button>
+                <button type="button" class="preset-chip" data-preset="elder_brother">🦸‍♂️ बड़ा भाई</button>
+                <button type="button" class="preset-chip" data-preset="elder_sister">👑 बड़ी बहन</button>
+                <button type="button" class="preset-chip" data-preset="parents">🧓👵 माता-पिता</button>
+                <button type="button" class="preset-chip" data-preset="reset">↺ विशेष आपके लिए</button>
+            </div>
+
+            <div class="listing-head">
+                <label style="margin:0;">5-सर्कल आधारित व्यक्तिगत लाइनें (जोड़ें या घटाएं — उतनी बार सर्कल आकर स्थिर होगा)</label>
+                <div class="listing-controls">
+                    <span id="listing-count-badge" style="font-size:0.78rem;color:var(--gold-bright);font-weight:700;">5 लाइन</span>
+                    <button type="button" class="mini-act-btn" id="add-listing-btn">+ लाइन जोड़ें</button>
+                </div>
+            </div>
+            <div class="listing-rows" id="listing-rows"></div>
+
+            <div class="form-row">
+                <button type="button" class="btn btn-gold" id="apply-btn">✅ कार्ड अपडेट करें</button>
+                <button type="button" class="btn btn-outline" id="close-form-btn">बंद करें</button>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const GIFT_20_PACK = [
+                '<svg viewBox="0 0 110 72" class="gif-pulse-soft"><polygon points="10,20 26,34 10,48 18,34" fill="#ff4d6d"/><polygon points="100,20 84,34 100,48 92,34" fill="#ff4d6d"/><path d="M18,22 Q55,14 92,22 L87,48 Q55,40 23,48 Z" fill="#fcc419" stroke="#fff" stroke-width="2"/><circle class="gif-blink-a" cx="20" cy="12" r="4" fill="#ffe066"/><circle class="gif-blink-b" cx="90" cy="12" r="4" fill="#66d9e8"/><text x="55" y="38" text-anchor="middle" font-family="Poppins,sans-serif" font-size="15" font-weight="800" fill="#1a0912">2027</text></svg>',
+                '<svg viewBox="0 0 110 72" class="gif-pulse-soft"><polygon points="10,20 26,34 10,48 18,34" fill="#ffe066"/><polygon points="100,20 84,34 100,48 92,34" fill="#ffe066"/><path d="M18,22 Q55,14 92,22 L87,48 Q55,40 23,48 Z" fill="#7048e8" stroke="#ffe066" stroke-width="2"/><circle class="gif-blink-b" cx="20" cy="12" r="4" fill="#ff4d6d"/><circle class="gif-blink-a" cx="90" cy="12" r="4" fill="#38d9a9"/><text x="55" y="38" text-anchor="middle" font-family="Poppins,sans-serif" font-size="15" font-weight="800" fill="#fff">WISH</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-float-bob"><g class="gif-blink-a"><line x1="30" y1="4" x2="30" y2="17" stroke="#ffe066" stroke-width="3.2" stroke-linecap="round"/><line x1="30" y1="43" x2="30" y2="56" stroke="#ff4d6d" stroke-width="3.2" stroke-linecap="round"/><line x1="4" y1="30" x2="17" y2="30" stroke="#66d9e8" stroke-width="3.2" stroke-linecap="round"/><line x1="43" y1="30" x2="56" y2="30" stroke="#38d9a9" stroke-width="3.2" stroke-linecap="round"/></g><circle cx="30" cy="30" r="7" fill="#ffe066"/></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-float-bob"><circle class="gif-blink-a" cx="30" cy="30" r="18" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-dasharray="6 5"/><text x="30" y="39" text-anchor="middle" font-size="26">🎆</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-float-bob"><circle class="gif-blink-b" cx="30" cy="30" r="18" fill="none" stroke="#66d9e8" stroke-width="3" stroke-dasharray="5 6"/><text x="30" y="39" text-anchor="middle" font-size="26">🎇</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-float-bob"><circle class="gif-blink-a" cx="30" cy="30" r="18" fill="none" stroke="#38d9a9" stroke-width="3" stroke-dasharray="4 6"/><text x="30" y="39" text-anchor="middle" font-size="25">🥳</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-pulse-soft"><circle cx="30" cy="30" r="24" fill="rgba(252,196,25,0.18)" class="gif-blink-a"/><text x="30" y="39" text-anchor="middle" font-size="23">👨‍👩‍👧‍👦</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-pulse-soft"><circle cx="30" cy="30" r="24" fill="rgba(102,217,232,0.18)" class="gif-blink-b"/><text x="30" y="39" text-anchor="middle" font-size="23">🧓👵</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-pulse-soft"><circle cx="30" cy="30" r="24" fill="rgba(177,151,252,0.18)" class="gif-blink-a"/><text x="30" y="39" text-anchor="middle" font-size="24">🤝</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-pulse-soft"><circle cx="30" cy="30" r="24" fill="rgba(56,217,169,0.18)" class="gif-blink-b"/><text x="30" y="39" text-anchor="middle" font-size="24">💑</text></svg>',
+                '<svg viewBox="0 0 48 36" class="gif-blink-a"><rect x="4" y="8" width="40" height="20" rx="10" fill="#fcc419"/><text x="24" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#111">🎉</text></svg>',
+                '<svg viewBox="0 0 48 36" class="gif-blink-b"><rect x="4" y="8" width="40" height="20" rx="10" fill="#66d9e8"/><text x="24" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#111">🪔</text></svg>',
+                '<svg viewBox="0 0 48 36" class="gif-blink-a"><rect x="4" y="8" width="40" height="20" rx="10" fill="#b197fc"/><text x="24" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#111">✨</text></svg>',
+                '<svg viewBox="0 0 48 36" class="gif-blink-b"><rect x="4" y="8" width="40" height="20" rx="10" fill="#38d9a9"/><text x="24" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#111">🌹</text></svg>',
+                '<svg viewBox="0 0 48 36" class="gif-pulse-soft"><rect x="4" y="8" width="40" height="20" rx="10" fill="#ff4d6d"/><text x="24" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">🎊</text></svg>',
+                '<svg viewBox="0 0 140 80" class="gif-pulse-soft"><polygon points="8,24 28,40 8,56 18,40" fill="#ff4d6d"/><polygon points="132,24 112,40 132,56 122,40" fill="#66d9e8"/><path d="M18,22 Q70,12 122,22 L116,58 Q70,48 24,58 Z" fill="#ffe066" stroke="#fff" stroke-width="2.4"/><circle class="gif-blink-a" cx="22" cy="14" r="4" fill="#ff4d6d"/><circle class="gif-blink-b" cx="118" cy="14" r="4" fill="#66d9e8"/><text x="70" y="45" text-anchor="middle" font-family="Poppins,sans-serif" font-size="21" font-weight="800" fill="#1a0912">2027</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-spin-glow"><circle cx="30" cy="30" r="22" fill="none" stroke="#ffe066" stroke-width="3" stroke-dasharray="8 6"/><text x="30" y="38" text-anchor="middle" font-size="22">⏳</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-pulse-soft"><circle class="gif-blink-a" cx="30" cy="30" r="23" fill="rgba(255,77,109,0.25)"/><text x="30" y="38" text-anchor="middle" font-size="23">🧨</text></svg>',
+                '<svg viewBox="0 0 140 80" class="gif-pulse-soft"><polygon points="8,24 28,40 8,56 18,40" fill="#fcc419"/><polygon points="132,24 112,40 132,56 122,40" fill="#ff4d6d"/><path d="M18,22 Q70,12 122,22 L116,58 Q70,48 24,58 Z" fill="#66d9e8" stroke="#ffe066" stroke-width="2.2"/><circle class="gif-blink-b" cx="20" cy="14" r="4" fill="#ffe066"/><circle class="gif-blink-a" cx="120" cy="14" r="4" fill="#ff4d6d"/><text x="70" y="45" text-anchor="middle" font-family="Poppins,sans-serif" font-size="20" font-weight="800" fill="#091326">2027</text></svg>',
+                '<svg viewBox="0 0 60 60" class="gif-float-bob"><circle class="gif-blink-a" cx="30" cy="30" r="21" fill="none" stroke="#ffe066" stroke-width="2.8" stroke-dasharray="5 5"/><text x="30" y="39" text-anchor="middle" font-size="24">🎁</text></svg>'
+            ];
+
+            document.querySelectorAll('.gif-pack-img').forEach((el) => {
+                const id = parseInt(el.dataset.gifId || '0', 10) % GIFT_20_PACK.length;
+                el.innerHTML = GIFT_20_PACK[id];
+            });
+
+            const STORAGE_KEY = 'hny2027_octa_card_v13';
+            const EFFECTS_COUNT = 40;
+            const SHAPES_20 = ['वृत्त', 'हीरा', 'त्रिकोण', 'षट्कोण', 'तारा', 'कमल', 'चक्र', 'रिंग', 'धनुष', 'अंडाकार', 'पत्ती', 'कलश', 'दीप-आकार', 'मंडल', 'अर्ध-चक्र', 'क्रॉस', 'पिरामिड', 'तरंग-चक्र', 'हलो-रिंग', 'ताज'];
+
+            const MORPH_SHAPES_7S = [
+                { name: 'हीरा', ringClass: 'morph-diamond', radius: '12px', clip: 'none', transform: 'rotate(45deg) scale(0.84)' },
+                { name: 'त्रिकोण', ringClass: 'morph-star', radius: '0px', clip: 'polygon(50% 4%, 96% 92%, 4% 92%)', transform: 'none' },
+                { name: 'षट्कोण', ringClass: 'morph-hexagon', radius: '0px', clip: 'polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%)', transform: 'none' },
+                { name: 'तारा', ringClass: 'morph-star', radius: '0px', clip: 'polygon(50% 0%, 64% 34%, 100% 38%, 72% 62%, 82% 100%, 50% 78%, 18% 100%, 28% 62%, 0% 38%, 36% 34%)', transform: 'none' },
+                { name: 'कमल-चक्र', ringClass: 'morph-lotus', radius: '0px', clip: 'polygon(50% 2%, 74% 26%, 98% 50%, 74% 74%, 50% 98%, 26% 74%, 2% 50%, 26% 26%)', transform: 'none' },
+                { name: 'अष्टकोण', ringClass: 'morph-octagon', radius: '0px', clip: 'polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)', transform: 'none' }
+            ];
+
+            const SHATTER_SHAPES_POOL = [
+                { name: 'प्रिज्म-टुकड़ा', clip: 'polygon(12% 18%, 88% 4%, 98% 66%, 54% 96%, 4% 74%)', radius: '3px', transform: 'scale(1.06) rotate(18deg)' },
+                { name: 'किरण-ज्वाला', clip: 'polygon(50% 0%, 72% 36%, 100% 22%, 78% 68%, 94% 98%, 48% 76%, 6% 96%, 24% 58%, 2% 28%, 34% 40%)', radius: '0px', transform: 'scale(1.08)' },
+                { name: 'मोर-पंख', clip: 'polygon(50% 2%, 86% 24%, 98% 60%, 70% 98%, 50% 84%, 30% 98%, 2% 60%, 14% 24%)', radius: '16px', transform: 'rotate(-16deg) scale(1.05)' },
+                { name: 'धनुष-किरण', clip: 'polygon(6% 50%, 42% 8%, 94% 22%, 68% 50%, 94% 78%, 42% 92%)', radius: '4px', transform: 'scale(1.06)' },
+                { name: 'रत्न-खंड', clip: 'polygon(24% 4%, 78% 8%, 100% 42%, 84% 94%, 22% 98%, 0% 54%)', radius: '2px', transform: 'rotate(24deg) scale(1.04)' },
+                { name: 'तितली-पंख', clip: 'polygon(50% 34%, 96% 6%, 92% 54%, 64% 94%, 50% 66%, 36% 94%, 8% 54%, 4% 6%)', radius: '12px', transform: 'scale(1.07)' },
+                { name: 'दीपक-लौ', clip: 'polygon(50% 0%, 78% 36%, 92% 72%, 72% 98%, 28% 98%, 8% 72%, 22% 36%)', radius: '14px', transform: 'scale(1.08)' },
+                { name: 'चक्र-कण', clip: 'polygon(44% 0%, 60% 2%, 68% 28%, 96% 18%, 98% 42%, 76% 58%, 96% 80%, 72% 96%, 52% 74%, 34% 98%, 14% 82%, 26% 56%, 0% 42%, 20% 20%)', radius: '0px', transform: 'rotate(-26deg) scale(1.06)' },
+                { name: 'त्रिशूल-रेखा', clip: 'polygon(50% 0%, 62% 28%, 84% 12%, 74% 46%, 96% 56%, 62% 66%, 58% 100%, 42% 100%, 38% 66%, 4% 56%, 26% 46%, 16% 12%, 38% 28%)', radius: '0px', transform: 'scale(1.05)' },
+                { name: 'कमल-किरण', clip: 'polygon(50% 6%, 68% 34%, 98% 38%, 74% 62%, 86% 94%, 50% 74%, 14% 94%, 26% 62%, 2% 38%, 32% 34%)', radius: '8px', transform: 'rotate(14deg) scale(1.07)' },
+                { name: 'चंद्राकार', clip: 'polygon(74% 2%, 96% 28%, 98% 72%, 74% 98%, 26% 94%, 56% 74%, 64% 50%, 56% 26%, 26% 6%)', radius: '18px', transform: 'scale(1.06)' },
+                { name: 'हीरा-टुकड़ा', clip: 'polygon(50% 2%, 98% 48%, 68% 98%, 12% 84%, 2% 36%)', radius: '4px', transform: 'rotate(-32deg) scale(1.05)' }
+            ];
+
+            const shatterLayerEl = document.getElementById('shatter-fragments-layer');
+            const shardClips = [
+                'polygon(0% 0%, 100% 18%, 38% 100%)',
+                'polygon(15% 0%, 100% 42%, 0% 92%)',
+                'polygon(0% 22%, 92% 0%, 66% 100%)',
+                'polygon(24% 0%, 100% 76%, 0% 100%)',
+                'polygon(0% 0%, 88% 34%, 26% 100%)',
+                'polygon(8% 0%, 100% 26%, 72% 100%)',
+                'polygon(0% 48%, 96% 0%, 52% 100%)',
+                'polygon(28% 0%, 100% 62%, 4% 96%)'
+            ];
+            const shardColors = ['#ffe066', '#ff4d6d', '#66d9e8', '#b197fc', '#38d9a9', '#ffa94d', '#f783ac', '#74c0fc'];
+            const shatterShards = [];
+            if (shatterLayerEl) {
+                for (let s = 0; s < 8; s++) {
+                    const el = document.createElement('div');
+                    el.className = 'shatter-shard';
+                    const ang = (s * Math.PI * 2) / 8;
+                    el.style.setProperty('--shard-color', shardColors[s % shardColors.length]);
+                    el.style.setProperty('--shard-clip', shardClips[s % shardClips.length]);
+                    el.style.setProperty('--tx', `${(Math.cos(ang) * 148).toFixed(0)}px`);
+                    el.style.setProperty('--ty', `${(Math.sin(ang) * 158).toFixed(0)}px`);
+                    el.style.setProperty('--rot', `${s * 47 + 25}deg`);
+                    el.style.setProperty('--sc', (0.78 + (s % 3) * 0.22).toFixed(2));
+                    shatterLayerEl.appendChild(el);
+                    shatterShards.push(el);
+                }
+            }
+
+            const RELATION_PRESETS = [
+                { key: 'universal', label: 'विशेष आपके लिए', emoji: '✨', title: 'आपको नव वर्ष 2027 की हार्दिक शुभकामनाएँ', wish: 'नव वर्ष 2027 की हार्दिक शुभकामनाएँ!\nहर दिन नई उमंग, उत्तम स्वास्थ्य,\nसफलता और अपनों का स्नेह\nआपके जीवन में सदा बना रहे।', lines: ['शुभ नव वर्ष 2027', 'सुख-शांति व सेहत', 'नई सफलता', 'अपनों का साथ', 'सदा मुस्कान'] },
+                { key: 'love', label: 'प्रेमी-प्रेमिका', emoji: '💑', title: 'नव वर्ष 2027 — दिल से आपके लिए', wish: 'तेरी हँसी से रोशन है जहाँ,\n2027 में भी बस तू ही यहाँ।\nहर धड़कन में तेरा नाम रहे,\nप्यार का यह मौसम तमाम रहे।', lines: ['तेरी मुस्कान 2027', 'दिल का साथ', 'मीठी यादें', 'सपनों का सफर', 'सदा अपनापन'] },
+                { key: 'spouse', label: 'पति-पत्नी', emoji: '💍', title: 'नव वर्ष 2027 की प्यार भरी शुभकामनाएँ', wish: 'हर कदम पर साथ हो तुम्हारा,\n2027 हो और भी प्यारा।\nविश्वास, सम्मान और मुस्कान से\nसजा रहे संसार हमारा।', lines: ['साथ निभाते रहें', 'हर पल खास हो', 'विश्वास व प्रेम', 'सुखी संसार', 'नई खुशियाँ'] },
+                { key: 'friend', label: 'दोस्त', emoji: '🤝', title: 'मेरे खास दोस्त को नव वर्ष 2027 की बधाई', wish: 'यारी वही, मुस्कान नई,\n2027 में हर पल हो खास।\nदोस्ती की इस डोर से,\nमहके हर दिन, हर विश्वास।', lines: ['दोस्ती ज़िंदाबाद', 'बेफिक्र हँसी', 'साथ चलेंगे', 'बड़ी कामयाबी', 'धमाका 2027'] },
+                { key: 'younger_sister', label: 'छोटी बहन', emoji: '🌸', title: 'छोटी बहन को नव वर्ष 2027 की शुभकामनाएँ', wish: 'आँगन की प्यारी मुस्कान हो तुम,\n2027 में हर ऊँचाई छुओ तुम।\nपढ़ाई, सपनों और खुशियों में\nहमेशा आगे बढ़ती रहो तुम।', lines: ['प्यारी गुड़िया 2027', 'हर सपना सच हो', 'खूब तरक्की करो', 'हँसती-मुस्कुराती रहो', 'भाई-बहन का प्यार'] },
+                { key: 'elder_sister', label: 'बड़ी बहन', emoji: '👑', title: 'बड़ी बहन को नव वर्ष 2027 का सादर प्रणाम', wish: 'ममता और मार्गदर्शन की मूरत हो दीदी,\n2027 में हर दिन हो सुख-समृद्धि।\nआपकी दुआओं से रोशन है घर,\nसदा स्वस्थ और खुश रहें आप हर पल।', lines: ['दीदी को प्रणाम', 'आपकी दुआएं', 'सुख-समृद्धि', 'सदा मुस्कुराएं', 'अनमोल साथ'] },
+                { key: 'younger_brother', label: 'छोटा भाई', emoji: '⚡', title: 'छोटे भाई को नव वर्ष 2027 की शुभकामनाएँ', wish: 'हिम्मत, जोश और उमंग से भरा हो साल,\n2027 में चमके तेरा हर सवाल।\nमेहनत रंग लाए, मंज़िल मिले पास,\nभाई का आशीर्वाद सदा तेरे साथ।', lines: ['जोश भरा 2027', 'नई कामयाबी', 'मज़बूत इरादे', 'हर राह आसान', 'भाई का साथ'] },
+                { key: 'elder_brother', label: 'बड़ा भाई', emoji: '🦸‍♂️', title: 'बड़े भाई को नव वर्ष 2027 का सादर प्रणाम', wish: 'बरगद की छाँव जैसा है आपका साथ,\n2027 में थामे रखें ऐसे ही हाथ।\nहर मुश्किल में बनते हैं आप ढाल,\nमुबारक हो भैया को नया साल।', lines: ['भैया को प्रणाम', 'मज़बूत सहारा', 'उत्तम स्वास्थ्य', 'सदा मान-सम्मान', 'खुशहाल 2027'] },
+                { key: 'guru', label: 'गुरु', emoji: '🙏', title: 'गुरुवर को नव वर्ष 2027 का सादर प्रणाम', wish: 'अज्ञान तिमिर मिटाया आपने,\nसही मार्ग दिखाया आपने।\n2027 में भी मार्गदर्शक रहें,\nगुरुवर को शत-शत नमन कहें।', lines: ['सादर प्रणाम गुरुवर', 'ज्ञान का प्रकाश', 'आपका आशीर्वाद', 'सही मार्गदर्शन', 'दीर्घायु रहें'] },
+                { key: 'parents', label: 'माता-पिता', emoji: '🧓👵', title: 'माता-पिता को नव वर्ष 2027 की शुभकामनाएँ', wish: 'माँ की ममता, पिता का साया,\n2027 में यही आशीर्वाद पाया।\nसेहत, शांति और दीर्घायु मिले,\nहर आँगन में खुशियों का दीप जले।', lines: ['चरण स्पर्श 2027', 'उत्तम स्वास्थ्य', 'आपकी दुआएं', 'आँगन की रौनक', 'सदा खुश रहें'] },
+                { key: 'son', label: 'पुत्र', emoji: '🌟', title: 'पुत्र को नव वर्ष 2027 की आशीष शुभकामनाएँ', wish: 'संस्कार, साहस और सफलता के संग,\n2027 लाए जीवन में नया रंग।\nहर कदम पर मिले तुझे सम्मान,\nयही आशीर्वाद है सदा महान।', lines: ['उज्ज्वल भविष्य', 'सच्ची कामयाबी', 'अच्छे संस्कार', 'सदा आगे बढ़ो', 'आशीर्वाद 2027'] },
+                { key: 'daughter', label: 'पुत्री', emoji: '🌺', title: 'पुत्री को नव वर्ष 2027 की आशीष शुभकामनाएँ', wish: 'बेटी की हँसी से खिलता है संसार,\n2027 में मिले तुझे खुशियाँ अपार।\nहर ख्वाब तेरा पूरा हो जाए,\nहमारा आशीष सदा साथ रहे।', lines: ['लाड़ली बेटी 2027', 'हर ख्वाब पूरा हो', 'खुशियों की बहार', 'आत्मविश्वास संग', 'आशीर्वाद सदा'] },
+                { key: 'bua', label: 'बुआ', emoji: '🪷', title: 'बुआ जी को नव वर्ष 2027 की शुभकामनाएँ', wish: 'स्नेह और दुलार की सौगात हैं बुआ,\n2027 में हर दिन हो सुखद नया।\nआपकी मुस्कान से महके परिवार,\nसदा मिले आपको खुशियों का संसार।', lines: ['बुआ जी को प्रणाम', 'आपका दुलार', 'सुखद 2027', 'उत्तम सेहत', 'परिवार की रौनक'] },
+                { key: 'fufa', label: 'फूफा', emoji: '🎩', title: 'फूफा जी को नव वर्ष 2027 की शुभकामनाएँ', wish: 'गरिमा, अपनापन और हँसी के संग,\n2027 लाए जीवन में नया उमंग।\nसेहत और सम्मान सदा रहे कायम,\nफूफा जी को नया साल मुबारक तमाम।', lines: ['फूफा जी को प्रणाम', 'मान-सम्मान', 'स्वस्थ जीवन', 'खुशहाल पल', 'शुभ 2027'] },
+                { key: 'mausa', label: 'मौसा', emoji: '🕶️', title: 'मौसा जी को नव वर्ष 2027 की शुभकामनाएँ', wish: 'विश्वास और आत्मीयता का रिश्ता है खास,\n2027 में हर दिन हो सुख-विलास।\nअच्छी सेहत और तरक्की के साथ,\nमौसा जी को नव वर्ष की सौगात।', lines: ['मौसा जी को प्रणाम', 'अनमोल स्नेह', 'उत्तम स्वास्थ्य', 'नई खुशियाँ', 'मुबारक 2027'] },
+                { key: 'mausi', label: 'मौसी', emoji: '💐', title: 'मौसी जी को नव वर्ष 2027 की शुभकामनाएँ', wish: 'माँ जैसी ममता का दूसरा नाम हैं मौसी,\n2027 में हर पल हो सुखद और खुशी।\nआपकी दुआओं से संवरे हर राह,\nसदा मुस्कुराती रहें आप हर माह।', lines: ['मौसी जी को प्रणाम', 'माँ जैसी ममता', 'सुख-शांति', 'सदा हँसती रहें', 'शुभ 2027'] },
+                { key: 'mama', label: 'मामा', emoji: '🛡️', title: 'मामा जी को नव वर्ष 2027 प्रणाम', wish: 'ननिहाल के गौरव, स्नेह के धाम,\nमामा जी को नव वर्ष 2027 प्रणाम।\nसुख, समृद्धि और उत्तम स्वास्थ्य रहे,\nहर त्योहार आपके संग खिले।', lines: ['मामा जी को प्रणाम', 'ननिहाल का प्यार', 'समृद्धि 2027', 'अच्छी सेहत', 'सदा खुश रहें'] },
+                { key: 'mami', label: 'मामी', emoji: '🪔', title: 'मामी जी को नव वर्ष 2027 की शुभकामनाएँ', wish: 'अपनापन, संस्कार और प्यार की छांव,\n2027 में महके आपका हर गाँव-शहर।\nखुशियाँ और सेहत सदा साथ रहें,\nमामी जी को नया साल मुबारक कहें।', lines: ['मामी जी को प्रणाम', 'प्यारा अपनापन', 'खुशहाल घर', 'उत्तम सेहत', 'शुभ 2027'] }
+            ];
+
+            const DEFAULT_LISTINGS = RELATION_PRESETS[0].lines.map((txt) => ({ relationKey: 'universal', tag: 'आपके लिए', emoji: '✨', text: txt, photo: '' }));
+
+            const edgeLayer = document.getElementById('edge-wheels-layer');
+            const edgeColors = ['#ffe066', '#66d9e8', '#b197fc', '#38d9a9', '#ff4d6d'];
+            const edgeAnims = ['spinCW 3.0s linear infinite', 'spinACW 3.6s linear infinite', 'wheelPulse 2.2s ease-in-out infinite', 'wheelFlip 4.2s ease-in-out infinite', 'starBeatZoom 2.0s ease-in-out infinite'];
+            (function buildEdgeChariotWheels() {
+                edgeLayer.innerHTML = '';
+                for (let i = 0; i < 12; i++) {
+                    const side = Math.floor(i / 3);
+                    const t = ((i % 3) + 0.5) / 3;
+                    const wheel = document.createElement('div');
+                    wheel.className = 'edge-mini-chariot-wheel';
+                    wheel.style.setProperty('--ew-color', edgeColors[i % edgeColors.length]);
+                    wheel.style.setProperty('--ew-anim', edgeAnims[i % edgeAnims.length]);
+                    if (side === 0) { wheel.style.left = `${(t * 100).toFixed(1)}%`; wheel.style.top = '10px'; }
+                    else if (side === 1) { wheel.style.left = 'calc(100% - 10px)'; wheel.style.top = `${(t * 100).toFixed(1)}%`; }
+                    else if (side === 2) { wheel.style.left = `${((1 - t) * 100).toFixed(1)}%`; wheel.style.top = 'calc(100% - 10px)'; }
+                    else { wheel.style.left = '10px'; wheel.style.top = `${((1 - t) * 100).toFixed(1)}%`; }
+                    for (let s = 0; s < 2; s++) {
+                        const spoke = document.createElement('span');
+                        spoke.className = 'edge-mini-spoke';
+                        spoke.style.transform = `rotate(${s * 90}deg)`;
+                        wheel.appendChild(spoke);
+                    }
+                    edgeLayer.appendChild(wheel);
+                }
+            })();
+
+            (function attachBoxCornerRigs() {
+                const corners = [
+                    { cls: 'tl', color: '#ffe066', anim: 'spinCW 3.4s linear infinite' },
+                    { cls: 'tr', color: '#66d9e8', anim: 'spinACW 3.8s linear infinite' },
+                    { cls: 'bl', color: '#ff4d6d', anim: 'wheelPulse 2.4s ease-in-out infinite' },
+                    { cls: 'br', color: '#38d9a9', anim: 'spinCW 3.1s linear infinite' }
+                ];
+                document.querySelectorAll('.royal-hero-banner, .penta-stage, .timing-card, .greeting-card, .form-card').forEach((box) => {
+                    corners.forEach((c) => {
+                        const rig = document.createElement('div');
+                        rig.className = `box-corner-rig ${c.cls}`;
+                        rig.setAttribute('aria-hidden', 'true');
+                        const wheel = document.createElement('span');
+                        wheel.className = 'box-corner-wheel';
+                        wheel.style.setProperty('--bcw-color', c.color);
+                        wheel.style.setProperty('--bcw-anim', c.anim);
+                        const star = document.createElement('span');
+                        star.className = 'box-corner-star';
+                        star.textContent = '⭐';
+                        rig.appendChild(wheel); rig.appendChild(star); box.appendChild(rig);
+                    });
+                });
+            })();
+
+            document.querySelectorAll('.mini-wheel-ring').forEach((ring) => {
+                const n = parseInt(ring.dataset.spokes, 10) || 6;
+                for (let i = 0; i < n; i++) {
+                    const spoke = document.createElement('span');
+                    spoke.className = 'mini-spoke';
+                    spoke.style.transform = `rotate(${(i * 360) / n}deg) translateY(-50%)`;
+                    ring.appendChild(spoke);
+                }
+            });
+
+            document.querySelectorAll('.chariot-wheel').forEach((wheel) => {
+                const n = parseInt(wheel.dataset.chariotSpokes, 10) || 8;
+                const half = n / 2;
+                for (let i = 0; i < half; i++) {
+                    const spoke = document.createElement('span');
+                    spoke.className = 'chariot-spoke';
+                    spoke.style.transform = `rotate(${(i * 180) / half}deg)`;
+                    wheel.appendChild(spoke);
+                }
+                for (let i = 0; i < n; i++) {
+                    const dot = document.createElement('span');
+                    dot.className = 'chariot-rim-dot';
+                    dot.style.transform = `rotate(${(i * 360) / n}deg) translateY(calc(var(--w-size, 26px) * -0.5 + 1.5px))`;
+                    wheel.appendChild(dot);
+                }
+            });
+
+            const wheelTopStars = Array.from(document.querySelectorAll('.wheel-top-star'));
+            wheelTopStars.forEach((el, idxStar) => {
+                const color = el.dataset.wtsColor || '#ffe066';
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const svg = document.createElementNS(svgNS, 'svg');
+                svg.setAttribute('viewBox', '-55 -55 110 110');
+                const pts = [];
+                for (let i = 0; i < 5; i++) {
+                    const aOut = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+                    const aIn = aOut + Math.PI / 5;
+                    pts.push(`${(Math.cos(aOut) * 49).toFixed(1)},${(Math.sin(aOut) * 49).toFixed(1)}`);
+                    pts.push(`${(Math.cos(aIn) * 21).toFixed(1)},${(Math.sin(aIn) * 21).toFixed(1)}`);
+                }
+                const poly = document.createElementNS(svgNS, 'polygon');
+                poly.setAttribute('points', pts.join(' '));
+                poly.setAttribute('fill', idxStar % 2 === 0 ? 'rgba(255,224,102,0.35)' : 'rgba(255,77,109,0.28)');
+                poly.setAttribute('stroke', color); poly.setAttribute('stroke-width', '4.4');
+                svg.appendChild(poly); el.appendChild(svg);
+            });
+
+            const gapBigWheels = Array.from(document.querySelectorAll('.gap-big-chariot-wheel'));
+
+            function buildLinePentagonStar(el) {
+                const color = el.dataset.mlsColor || '#ffe066';
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const svg = document.createElementNS(svgNS, 'svg');
+                svg.setAttribute('viewBox', '-55 -55 110 110');
+                const pts = [];
+                for (let i = 0; i < 5; i++) {
+                    const aOut = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+                    const aIn = aOut + Math.PI / 5;
+                    pts.push(`${(Math.cos(aOut) * 48).toFixed(1)},${(Math.sin(aOut) * 48).toFixed(1)}`);
+                    pts.push(`${(Math.cos(aIn) * 21).toFixed(1)},${(Math.sin(aIn) * 21).toFixed(1)}`);
+                }
+                const poly = document.createElementNS(svgNS, 'polygon');
+                poly.setAttribute('points', pts.join(' '));
+                poly.setAttribute('fill', 'rgba(255,224,102,0.14)'); poly.setAttribute('stroke', color); poly.setAttribute('stroke-width', '3.2');
+                svg.appendChild(poly); el.appendChild(svg);
+            }
+            document.querySelectorAll('.mid-line-star').forEach(buildLinePentagonStar);
+
+            function buildDarkLightPentagonStar(wheel, idxWheel) {
+                const color = wheel.dataset.psColor || '#ffe066';
+                const accent = wheel.dataset.psAccent || '#ff1111';
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const gradId = `psDarkGrad-${idxWheel}-${Math.random().toString(36).slice(2, 6)}`;
+                const svg = document.createElementNS(svgNS, 'svg');
+                svg.setAttribute('viewBox', '-105 -105 210 210');
+                svg.classList.add('penta-star-svg');
+                const defs = document.createElementNS(svgNS, 'defs');
+                const grad = document.createElementNS(svgNS, 'radialGradient');
+                grad.setAttribute('id', gradId); grad.setAttribute('cx', '50%'); grad.setAttribute('cy', '50%'); grad.setAttribute('r', '58%');
+                const s1 = document.createElementNS(svgNS, 'stop'); s1.setAttribute('offset', '0%'); s1.setAttribute('stop-color', '#ffffff'); s1.setAttribute('stop-opacity', '0.98');
+                const s2 = document.createElementNS(svgNS, 'stop'); s2.setAttribute('offset', '48%'); s2.setAttribute('stop-color', color); s2.setAttribute('stop-opacity', '0.9');
+                const s3 = document.createElementNS(svgNS, 'stop'); s3.setAttribute('offset', '100%'); s3.setAttribute('stop-color', accent); s3.setAttribute('stop-opacity', '0.84');
+                grad.appendChild(s1); grad.appendChild(s2); grad.appendChild(s3); defs.appendChild(grad); svg.appendChild(defs);
+                const starPoly = [];
+                for (let i = 0; i < 5; i++) {
+                    const aOut = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+                    const aIn = aOut + Math.PI / 5;
+                    starPoly.push(`${(Math.cos(aOut) * 98).toFixed(1)},${(Math.sin(aOut) * 98).toFixed(1)}`);
+                    starPoly.push(`${(Math.cos(aIn) * 46).toFixed(1)},${(Math.sin(aIn) * 46).toFixed(1)}`);
+                }
+                const star = document.createElementNS(svgNS, 'polygon');
+                star.setAttribute('points', starPoly.join(' '));
+                star.setAttribute('fill', `url(#${gradId})`); star.setAttribute('stroke', '#ffe066'); star.setAttribute('stroke-width', '4.6');
+                svg.appendChild(star); wheel.appendChild(svg);
+            }
+            document.querySelectorAll('.penta-star-wheel').forEach((wheel, i) => buildDarkLightPentagonStar(wheel, i));
+            const centerStarEl = document.querySelector('.center-penta-star');
+            if (centerStarEl) buildDarkLightPentagonStar(centerStarEl, 4);
+
+            const stageEl = document.getElementById('penta-stage');
+            const orbitGuideEl = document.getElementById('orbit-ring-guide');
+            const replayChipEl = document.getElementById('replay-chip');
+            const effectPillEl = document.getElementById('effect-pill');
+            const hnyMainEl = document.getElementById('hny-main-text');
+            const hnySubEl = document.getElementById('hny-sub-text');
+            const msgTextEl = document.getElementById('msg-text');
+            const qCounterEl = document.getElementById('q-counter');
+            const greetingTitleEl = document.getElementById('greeting-title');
+            const senderBadgeEl = document.getElementById('sender-badge');
+            const startRelationEl = document.getElementById('start-relation-select');
+            const wishCatSelectEl = document.getElementById('wish-cat-select');
+            const wishSelectEl = document.getElementById('wish-select');
+            const formCard = document.getElementById('form-card');
+            const waBtn = document.getElementById('wa-btn');
+            const toastEl = document.getElementById('toast');
+            const listingRowsEl = document.getElementById('listing-rows');
+            const listingCountBadgeEl = document.getElementById('listing-count-badge');
+            const nodes = Array.from(document.querySelectorAll('.oct-node'));
+            const pentaStarWheels = [0, 1, 2, 3].map((i) => document.querySelector(`.psw-${i}`));
+            const orbitWheels = [0, 1, 2, 3].map((i) => document.querySelector(`.ocw-${i}`));
+            const midLineStars = [0, 1].map((i) => document.querySelector(`.mls-${i}`));
+            const webLines = [0, 1, 2, 3].map((i) => document.getElementById(`wl-${i}`));
+
+            let speedMode = 'auto';
+            let manualSpeedFactor = 1.0;
+            let speedWavePhase = 0;
+            const spdSlowBtn = document.getElementById('spd-slow');
+            const spdAutoBtn = document.getElementById('spd-auto');
+            const spdFastBtn = document.getElementById('spd-fast');
+            const spdSlider = document.getElementById('spd-slider');
+            const spdLabel = document.getElementById('spd-label');
+
+            function setSpeedMode(mode, val) {
+                speedMode = mode;
+                if (typeof val === 'number') manualSpeedFactor = val;
+                spdSlowBtn.classList.toggle('active', mode === 'manual' && manualSpeedFactor <= 0.5);
+                spdAutoBtn.classList.toggle('active', mode === 'auto');
+                spdFastBtn.classList.toggle('active', mode === 'manual' && manualSpeedFactor >= 2.0);
+                spdSlider.value = String(manualSpeedFactor);
+            }
+            spdSlowBtn.addEventListener('click', () => setSpeedMode('manual', 0.35));
+            spdAutoBtn.addEventListener('click', () => setSpeedMode('auto', 1.0));
+            spdFastBtn.addEventListener('click', () => setSpeedMode('manual', 2.4));
+            spdSlider.addEventListener('input', () => setSpeedMode('manual', parseFloat(spdSlider.value) || 1.0));
+
+            (function populateRelationDropdowns() {
+                startRelationEl.innerHTML = ''; wishCatSelectEl.innerHTML = '';
+                const allOpt = document.createElement('option');
+                allOpt.value = 'all'; allOpt.textContent = `सभी श्रेणियाँ (${RELATION_PRESETS.length})`;
+                wishCatSelectEl.appendChild(allOpt);
+                RELATION_PRESETS.forEach((r) => {
+                    const o1 = document.createElement('option'); o1.value = r.key; o1.textContent = `${r.emoji} ${r.label}`; startRelationEl.appendChild(o1);
+                    const o2 = document.createElement('option'); o2.value = r.key; o2.textContent = `${r.emoji} ${r.label}`; wishCatSelectEl.appendChild(o2);
+                });
+            })();
+
+            let relationKey = 'universal', idx = 0, wishCat = 'all', sender = 'अष्टकोण परिवार', recipient = '', customMsg = '';
+            let listings = DEFAULT_LISTINGS.map((d) => ({ ...d }));
+            let effectIdx = 0, shapeIdx = 0, isOctagonPhase = false;
+            let soundEnabled = true, audioCtx = null, lockedByUser = false;
+            let autoCycle = true, queueRemaining = 0, secInEffect = 8, secInShape = 5;
+            let hnyLock = false, unityLock = false, frontLock = false;
+            let orbitAngle = 0, popCursor = 0, unityTimer = null, settleTimer = null, holdTimer = null, returnTimer = null, cycleTimer = null, hnyTimerA = null, hnyTimerB = null;
+            let latestCoords = [], latestCenter = { x: 280, y: 312 }, latestStarCoords = [];
+            let morphCursor = 0, morphReverseTimer = null, morphCleanupTimer = null;
+
+            let addonStageStep = 0;
+            let addonOrbitBoost = 1.0;
+            let lastShatterShapeIdx = -1;
+            let addonRestoreTimer = null, addonFlashTimer = null;
+
+            let snapSpinPhase = 0;
+            let snapSpinDeg = 0;
+            let snapSpinSign = 1;
+            let swingPhase = 0;
+            let swingAngleDeg = 0;
+            let nodeSelfSpinDeg = [0, 0, 0, 0, 0];
+
+            function setReplayVisible(show) { replayChipEl.classList.toggle('visible', Boolean(show)); }
+            function getRelationConfig(key) { return RELATION_PRESETS.find((r) => r.key === key) || RELATION_PRESETS[0]; }
+            function getRelationIndex(key) { const i = RELATION_PRESETS.findIndex((r) => r.key === key); return i >= 0 ? i : 0; }
+            function getPersonalTagForRelation(cfg) { return cfg.key === 'universal' ? 'आपके लिए' : `${cfg.label} के लिए`; }
+
+            function rebuildWishSelect() {
+                wishSelectEl.innerHTML = '';
+                RELATION_PRESETS.forEach((r, i) => {
+                    if (wishCat !== 'all' && r.key !== wishCat) return;
+                    const opt = document.createElement('option');
+                    opt.value = String(i); opt.textContent = `${r.emoji} ${r.label} — ${r.wish.split('\n')[0]}`;
+                    if (i === idx) opt.selected = true;
+                    wishSelectEl.appendChild(opt);
+                });
+            }
+
+            function applyRelationEverywhere(key, overwriteLines) {
+                const cfg = getRelationConfig(key);
+                relationKey = cfg.key; idx = getRelationIndex(cfg.key);
+                recipient = cfg.key === 'universal' ? 'आपके लिए' : cfg.label;
+                customMsg = cfg.wish;
+                const personalTag = getPersonalTagForRelation(cfg);
+                listings = overwriteLines
+                    ? cfg.lines.map((txt) => ({ relationKey: cfg.key, tag: personalTag, emoji: cfg.emoji, text: txt, photo: '' }))
+                    : listings.map((it, i) => ({ ...it, relationKey: cfg.key, tag: personalTag, emoji: cfg.emoji, text: it.text || cfg.lines[i % cfg.lines.length] }));
+                startRelationEl.value = relationKey;
+                document.getElementById('recipient-input').value = recipient;
+                document.getElementById('custom-msg').value = customMsg;
+                rebuildWishSelect(); renderListingInputs(); syncNodesWithListings(); renderGreeting(); saveState();
+            }
+
+            startRelationEl.addEventListener('change', () => { applyRelationEverywhere(startRelationEl.value, true); playChime(); showToast(`आपका कार्ड "${getRelationConfig(relationKey).label}" के अनुसार अपडेट हुआ`); });
+            wishCatSelectEl.addEventListener('change', () => { wishCat = wishCatSelectEl.value; rebuildWishSelect(); saveState(); });
+            wishSelectEl.addEventListener('change', () => { const cfg = RELATION_PRESETS[parseInt(wishSelectEl.value, 10) || 0] || RELATION_PRESETS[0]; applyRelationEverywhere(cfg.key, true); playChime(); });
+
+            function saveState() {
+                try {
+                    const safeListings = listings.map((it) => ({
+                        relationKey: it.relationKey, tag: it.tag, emoji: it.emoji, text: it.text,
+                        photo: (it.photo && it.photo.length < 180000) ? it.photo : ''
+                    }));
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ relationKey, sender, recipient, idx, wishCat, customMsg, listings: safeListings }));
+                } catch (_) {}
+            }
+
+            function loadState() {
+                try {
+                    const params = new URLSearchParams(location.search);
+                    const qpSender = params.get('s'), qpWish = params.get('w'), qpRel = params.get('r');
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const data = JSON.parse(raw);
+                        if (data.relationKey) relationKey = data.relationKey;
+                        if (data.sender) sender = data.sender;
+                        if (typeof data.recipient === 'string') recipient = data.recipient;
+                        if (typeof data.wishCat === 'string') wishCat = data.wishCat;
+                        if (typeof data.idx === 'number') idx = Math.max(0, Math.min(RELATION_PRESETS.length - 1, data.idx));
+                        if (typeof data.customMsg === 'string') customMsg = data.customMsg;
+                        if (Array.isArray(data.listings) && data.listings.length) listings = data.listings;
+                    }
+                    if (qpRel && RELATION_PRESETS.some((r) => r.key === qpRel)) {
+                        relationKey = qpRel; const cfg = getRelationConfig(qpRel);
+                        idx = getRelationIndex(qpRel); recipient = getPersonalTagForRelation(cfg); customMsg = cfg.wish;
+                    }
+                    if (qpSender) sender = qpSender.slice(0, 50);
+                    if (qpWish !== null && !Number.isNaN(parseInt(qpWish, 10))) idx = Math.max(0, Math.min(RELATION_PRESETS.length - 1, parseInt(qpWish, 10)));
+                } catch (_) {}
+            }
+
+            function showToast(t) { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(showToast._t); showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200); }
+            function playChime() {
+                if (!soundEnabled) return;
+                try {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    if (!audioCtx) audioCtx = new Ctx();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const now = audioCtx.currentTime;
+                    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                        o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.055);
+                        g.gain.setValueAtTime(0.045, now + i * 0.055);
+                        g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.36);
+                        o.connect(g); g.connect(audioCtx.destination); o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.38);
+                    });
+                } catch (_) {}
+            }
+            document.getElementById('sound-fab').addEventListener('click', (e) => { soundEnabled = !soundEnabled; e.currentTarget.textContent = soundEnabled ? '🔊' : '🔇'; });
+
+            function getPresetForItem(item, indexFallback) { return RELATION_PRESETS.find((r) => r.key === (item && item.relationKey)) || getRelationConfig(relationKey) || RELATION_PRESETS[indexFallback % RELATION_PRESETS.length]; }
+
+            function applyItemToNode(node, item, indexFallback) {
+                const tagEl = node.querySelector('.sms-tag'), msgEl = node.querySelector('.sms-msg'), photoEl = node.querySelector('.node-photo');
+                const preset = getPresetForItem(item, indexFallback);
+                const tagText = (item && item.tag && item.tag.trim()) || getPersonalTagForRelation(preset);
+                const msgText = (item && item.text && item.text.trim()) || 'शुभ नव वर्ष 2027';
+                const photoSrc = (item && item.photo) || '';
+                const nodeAccent = (node.dataset.accent || '').toLowerCase();
+                node.style.setProperty('--text-accent', nodeAccent === '#fcc419' || nodeAccent === '#ffe066' ? '#66d9e8' : '#ffe066');
+                if (tagEl) tagEl.textContent = tagText;
+                if (msgEl) msgEl.textContent = msgText;
+                if (photoEl) { if (photoSrc) { photoEl.src = photoSrc; node.classList.add('has-photo'); } else { photoEl.removeAttribute('src'); node.classList.remove('has-photo'); } }
+            }
+
+            function syncNodesWithListings() {
+                nodes.forEach((node, i) => applyItemToNode(node, listings[i % listings.length] || DEFAULT_LISTINGS[i % DEFAULT_LISTINGS.length], i));
+                listingCountBadgeEl.textContent = `${listings.length} लाइन`;
+            }
+
+            function renderListingInputs() {
+                listingRowsEl.innerHTML = '';
+                listings.forEach((item, i) => {
+                    const row = document.createElement('div'); row.className = 'listing-row';
+                    const idxBadge = document.createElement('span'); idxBadge.className = 'listing-idx'; idxBadge.textContent = `#${i + 1}`;
+                    const relSelect = document.createElement('select'); relSelect.className = 'rel-select';
+                    RELATION_PRESETS.forEach((preset) => {
+                        const opt = document.createElement('option'); opt.value = preset.key; opt.textContent = `${preset.emoji} ${preset.label}`;
+                        if (item.relationKey === preset.key) opt.selected = true; relSelect.appendChild(opt);
+                    });
+                    relSelect.addEventListener('change', (e) => { const chosen = getRelationConfig(e.target.value); listings[i].relationKey = chosen.key; listings[i].tag = getPersonalTagForRelation(chosen); listings[i].emoji = chosen.emoji; emojiInput.value = chosen.emoji; syncNodesWithListings(); saveState(); });
+                    const emojiInput = document.createElement('input'); emojiInput.type = 'text'; emojiInput.maxLength = 8; emojiInput.placeholder = 'इमोजी'; emojiInput.value = item.emoji || ''; emojiInput.style.textAlign = 'center';
+                    emojiInput.addEventListener('input', (e) => { listings[i].emoji = e.target.value; syncNodesWithListings(); saveState(); });
+                    const input = document.createElement('input'); input.type = 'text'; input.maxLength = 70; input.placeholder = `लाइन ${i + 1}`; input.value = item.text || '';
+                    input.addEventListener('input', (e) => { listings[i].text = e.target.value; syncNodesWithListings(); saveState(); });
+                    const fileLabel = document.createElement('label'); fileLabel.className = 'photo-pick-label';
+                    const fileInput = document.createElement('input'); fileInput.type = 'file'; fileInput.accept = 'image/*';
+                    const thumb = document.createElement('img'); thumb.className = 'photo-thumb' + (item.photo ? ' show' : ''); if (item.photo) thumb.src = item.photo;
+                    fileInput.addEventListener('change', (e) => {
+                        const file = e.target.files && e.target.files[0]; if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = () => { listings[i].photo = String(reader.result || ''); thumb.src = listings[i].photo; thumb.classList.add('show'); syncNodesWithListings(); saveState(); };
+                        reader.readAsDataURL(file);
+                    });
+                    fileLabel.appendChild(document.createTextNode('📷')); fileLabel.appendChild(fileInput);
+                    const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'row-del-btn'; delBtn.textContent = '−';
+                    delBtn.addEventListener('click', () => { if (listings.length <= 1) { listings[0].text = ''; listings[0].photo = ''; } else listings.splice(i, 1); renderListingInputs(); syncNodesWithListings(); saveState(); });
+                    row.appendChild(idxBadge); row.appendChild(relSelect); row.appendChild(emojiInput); row.appendChild(input);
+                    const mediaWrap = document.createElement('div'); mediaWrap.style.display = 'flex'; mediaWrap.style.alignItems = 'center'; mediaWrap.style.gap = '4px';
+                    mediaWrap.appendChild(thumb); mediaWrap.appendChild(fileLabel); row.appendChild(mediaWrap); row.appendChild(delBtn); listingRowsEl.appendChild(row);
+                });
+            }
+
+            document.getElementById('add-listing-btn').addEventListener('click', () => {
+                const cfg = getRelationConfig(relationKey); const nextNum = listings.length + 1;
+                listings.push({ relationKey: cfg.key, tag: getPersonalTagForRelation(cfg), emoji: cfg.emoji, text: cfg.lines[(nextNum - 1) % cfg.lines.length] || '', photo: '' });
+                renderListingInputs(); syncNodesWithListings(); saveState();
+            });
+
+            document.querySelectorAll('.preset-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    const p = chip.dataset.preset;
+                    if (p === 'reset') { sender = 'अष्टकोण परिवार'; document.getElementById('sender-input').value = sender; applyRelationEverywhere('universal', true); }
+                    else applyRelationEverywhere(p, true);
+                    playChime();
+                });
+            });
+
+            function buildShortShareUrl() {
+                const u = new URL(location.href.split('#')[0].split('?')[0]);
+                const code = btoa(unescape(encodeURIComponent(`${sender}|${relationKey}|${idx}`))).replace(/=+$/, '').slice(0, 18);
+                u.searchParams.set('s', sender); u.searchParams.set('r', relationKey); u.searchParams.set('w', String(idx)); u.searchParams.set('k', code);
+                return u.toString();
+            }
+
+            function renderGreeting() {
+                const cfg = getRelationConfig(relationKey);
+                msgTextEl.textContent = customMsg || cfg.wish;
+                qCounterEl.textContent = `${idx + 1} / ${RELATION_PRESETS.length}`;
+                startRelationEl.value = relationKey; wishCatSelectEl.value = wishCat; wishSelectEl.value = String(idx);
+                greetingTitleEl.textContent = recipient ? `${cfg.emoji} ${recipient} — ${cfg.title}` : cfg.title;
+                senderBadgeEl.textContent = `✨ ${sender} की ओर से विशेष आपके लिए ✨`;
+                const shortUrl = buildShortShareUrl();
+                const shareText = `प्रेषक: ${sender}\nविशेष आपके लिए (${cfg.label})\nनए साल पर यह व्यक्तिगत शुभकामना संदेश आपके लिए भेजा गया है, कृपया लिंक खोलकर देखें 👇\n👉 ${shortUrl}`;
+                waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(shareText); waBtn.dataset.shareText = shareText;
+            }
+
+            document.getElementById('q-prev').addEventListener('click', () => { applyRelationEverywhere(RELATION_PRESETS[(idx - 1 + RELATION_PRESETS.length) % RELATION_PRESETS.length].key, true); playChime(); });
+            document.getElementById('q-next').addEventListener('click', () => { applyRelationEverywhere(RELATION_PRESETS[(idx + 1) % RELATION_PRESETS.length].key, true); playChime(); });
+            document.getElementById('q-random').addEventListener('click', () => { applyRelationEverywhere(RELATION_PRESETS[Math.floor(Math.random() * RELATION_PRESETS.length)].key, true); playChime(); });
+            document.getElementById('toggle-form-btn').addEventListener('click', () => {
+                startRelationEl.value = relationKey; document.getElementById('sender-input').value = sender; document.getElementById('recipient-input').value = recipient;
+                document.getElementById('custom-msg').value = customMsg || getRelationConfig(relationKey).wish; wishCatSelectEl.value = wishCat; rebuildWishSelect(); formCard.classList.toggle('open');
+            });
+            document.getElementById('close-form-btn').addEventListener('click', () => formCard.classList.remove('open'));
+            document.getElementById('apply-btn').addEventListener('click', () => {
+                sender = document.getElementById('sender-input').value.trim() || 'अष्टकोण परिवार';
+                recipient = document.getElementById('recipient-input').value.trim();
+                relationKey = startRelationEl.value || relationKey;
+                idx = getRelationIndex(relationKey);
+                customMsg = document.getElementById('custom-msg').value.trim();
+                renderGreeting(); syncNodesWithListings(); saveState(); formCard.classList.remove('open');
+                playChime(); showToast('आपका कार्ड अपडेट हो गया'); startListingQueue(listings.length);
+            });
+            document.getElementById('copy-btn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(waBtn.dataset.shareText || waBtn.href); } catch (_) {} showToast('आपका छोटा लिंक कॉपी हो गया'); });
+
+            const start2026 = new Date('2026-01-01T00:00:00+05:30').getTime(), targetIST = new Date('2027-01-01T00:00:00+05:30').getTime();
+            const advanceSentenceEl = document.getElementById('advance-sentence'), progressFillEl = document.getElementById('year-progress-fill');
+            function updateCountdown() {
+                const now = Date.now(), diff = Math.max(0, targetIST - now), s = Math.floor(diff / 1000);
+                document.getElementById('cd-days').textContent = String(Math.floor(s / 86400)).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(s % 60).padStart(2, '0');
+                const pct = Math.min(100, Math.max(0, ((now - start2026) / (targetIST - start2026)) * 100));
+                progressFillEl.style.width = `${pct.toFixed(1)}%`;
+                advanceSentenceEl.textContent = `2026 का ${pct.toFixed(1)}% सफर पूरा — आपके 2027 में ${Math.floor(s / 86400)} दिन बाकी।`;
+            }
+            updateCountdown(); setInterval(updateCountdown, 1000);
+
+            const canvas = document.getElementById('fx-canvas'), ctx = canvas.getContext('2d');
+            let w = innerWidth, h = innerHeight, sparks = [], rings = [];
+            const resize = () => { w = canvas.width = innerWidth; h = canvas.height = innerHeight; }; resize(); addEventListener('resize', resize);
+            const colors = ['#ffe066', '#ff4d6d', '#66d9e8', '#b197fc', '#38d9a9'];
+            function burst(x, y, n = 20) {
+                const c = colors[Math.floor(Math.random() * colors.length)]; rings.push({ x, y, r: 8, life: 1, c });
+                for (let k = 0; k < n; k++) { const a = (Math.PI * 2 * k) / n, sp = 2.0 + Math.random() * 3.5; sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: colors[k % colors.length] }); }
+            }
+
+            stageEl.addEventListener('pointermove', (e) => {
+                const r = stageEl.getBoundingClientRect();
+                stageEl.style.setProperty('--tilt-y', `${(((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2)}deg`);
+                stageEl.style.setProperty('--tilt-x', `${(-((e.clientY - r.top) / r.height - 0.5) * 9).toFixed(2)}deg`);
+            });
+            stageEl.addEventListener('pointerleave', () => { stageEl.style.setProperty('--tilt-x', '0deg'); stageEl.style.setProperty('--tilt-y', '0deg'); });
+            stageEl.addEventListener('pointerdown', (e) => burst(e.clientX, e.clientY, 14));
+
+            function triggerReturnPulse(nodeIdx) {
+                const node = nodes[nodeIdx], star = pentaStarWheels[nodeIdx] || centerStarEl;
+                if (node) { node.classList.add('return-glow-pulse'); setTimeout(() => node.classList.remove('return-glow-pulse'), 1000); }
+                if (star) { star.classList.add('star-return-glow'); setTimeout(() => star.classList.remove('star-return-glow'), 1000); }
+            }
+
+            function triggerCircleOutToCenter(specificNode, overrideItem, overrideIndex, onDone) {
+                if (unityLock || hnyLock) { if (onDone) onDone(); return; }
+                const total = Math.max(1, listings.length), listIdx = typeof overrideIndex === 'number' ? overrideIndex : (popCursor % total);
+                const item = overrideItem || listings[listIdx] || DEFAULT_LISTINGS[listIdx % DEFAULT_LISTINGS.length];
+                const nodeIdx = specificNode ? Math.max(0, nodes.indexOf(specificNode)) : (listIdx % nodes.length);
+                const target = specificNode || nodes[nodeIdx]; if (!target) { if (onDone) onDone(); return; }
+                clearTimeout(settleTimer); clearTimeout(holdTimer); clearTimeout(returnTimer); frontLock = true;
+                nodes.forEach((n) => { n.classList.remove('is-front-circle', 'is-stuck-screen', 'is-returning'); n.style.removeProperty('--ret-x'); n.style.removeProperty('--ret-y'); n.style.removeProperty('--orig-dx'); n.style.removeProperty('--orig-dy'); n.style.removeProperty('--star-lift-x'); n.style.removeProperty('--star-lift-y'); n.style.removeProperty('--star-drop-x'); n.style.removeProperty('--star-drop-y'); });
+                layoutNodes();
+                const slotCoord = (nodeIdx < 4 && latestCoords[nodeIdx]) ? latestCoords[nodeIdx] : [latestCenter.x, latestCenter.y];
+                const starCoord = (nodeIdx < 4 && latestStarCoords[nodeIdx]) ? latestStarCoords[nodeIdx] : slotCoord;
+                const liftDx = `${(starCoord[0] - latestCenter.x).toFixed(1)}px`;
+                const liftDy = `${(starCoord[1] - latestCenter.y).toFixed(1)}px`;
+                target.style.setProperty('--orig-dx', `${(slotCoord[0] - latestCenter.x).toFixed(1)}px`);
+                target.style.setProperty('--orig-dy', `${(slotCoord[1] - latestCenter.y).toFixed(1)}px`);
+                target.style.setProperty('--star-lift-x', liftDx);
+                target.style.setProperty('--star-lift-y', liftDy);
+                target.style.setProperty('--dx', `${(Math.random() > 0.5 ? 1 : -1) * 32}px`);
+                target.style.setProperty('--dy', `${(Math.random() > 0.5 ? 1 : -1) * 18}px`);
+                applyItemToNode(target, item, listIdx); void target.offsetWidth;
+                target.classList.add('is-front-circle'); stageEl.classList.add('has-front-circle');
+                const stageRect = stageEl.getBoundingClientRect(); burst(stageRect.left + starCoord[0], stageRect.top + starCoord[1], 18);
+                settleTimer = setTimeout(() => target.classList.add('is-stuck-screen'), 2200);
+                holdTimer = setTimeout(() => {
+                    target.classList.remove('is-stuck-screen');
+                    const returnCoord = (nodeIdx < 4 && latestCoords[nodeIdx]) ? latestCoords[nodeIdx] : [latestCenter.x, latestCenter.y];
+                    const dropCoord = (nodeIdx < 4 && latestStarCoords[nodeIdx]) ? latestStarCoords[nodeIdx] : returnCoord;
+                    target.style.setProperty('--ret-x', `${(returnCoord[0] - latestCenter.x).toFixed(1)}px`);
+                    target.style.setProperty('--ret-y', `${(returnCoord[1] - latestCenter.y).toFixed(1)}px`);
+                    target.style.setProperty('--star-drop-x', `${(dropCoord[0] - latestCenter.x).toFixed(1)}px`);
+                    target.style.setProperty('--star-drop-y', `${(dropCoord[1] - latestCenter.y).toFixed(1)}px`);
+                    void target.offsetWidth; target.classList.add('is-returning');
+                    returnTimer = setTimeout(() => {
+                        target.classList.remove('is-front-circle', 'is-stuck-screen', 'is-returning');
+                        target.style.removeProperty('--ret-x'); target.style.removeProperty('--ret-y'); target.style.removeProperty('--orig-dx'); target.style.removeProperty('--orig-dy'); target.style.removeProperty('--star-lift-x'); target.style.removeProperty('--star-lift-y'); target.style.removeProperty('--star-drop-x'); target.style.removeProperty('--star-drop-y');
+                        stageEl.classList.remove('has-front-circle'); frontLock = false; layoutNodes(); syncNodesWithListings(); triggerReturnPulse(nodeIdx);
+                        burst(stageRect.left + dropCoord[0], stageRect.top + dropCoord[1], 14);
+                        if (onDone) onDone();
+                    }, 1150);
+                }, 3900);
+            }
+
+            function startListingQueue(count) { clearTimeout(cycleTimer); setReplayVisible(false); popCursor = 0; queueRemaining = Math.max(1, count || listings.length); autoCycle = true; runListingQueueStep(); }
+            function runListingQueueStep() {
+                clearTimeout(cycleTimer);
+                if (!autoCycle || queueRemaining <= 0) { autoCycle = false; setReplayVisible(true); return; }
+                if (hnyLock || unityLock || frontLock) { cycleTimer = setTimeout(runListingQueueStep, 900); return; }
+                const total = Math.max(1, listings.length), currentIdx = popCursor % total;
+                queueRemaining -= 1; popCursor = (popCursor + 1) % total;
+                triggerCircleOutToCenter(nodes[currentIdx % nodes.length], listings[currentIdx], currentIdx, () => {
+                    if (queueRemaining > 0) cycleTimer = setTimeout(runListingQueueStep, 550);
+                    else { autoCycle = false; setReplayVisible(true); }
+                });
+            }
+            replayChipEl.addEventListener('click', () => { playChime(); showToast('सर्कल एनीमेशन दोबारा शुरू'); startListingQueue(listings.length); });
+
+            function applyShapeClass() {
+                const label = isOctagonPhase ? 'अष्टकोण' : SHAPES_20[shapeIdx % SHAPES_20.length];
+                effectPillEl.textContent = `इफेक्ट ${(shapeIdx % SHAPES_20.length) + 1}/20: ${label}`;
+                nodes.forEach((n) => { n.className = n.className.replace(/\bshape-(octagon|\d+)\b/g, '').trim(); n.classList.add(isOctagonPhase ? 'shape-octagon' : `shape-${shapeIdx % SHAPES_20.length}`); });
+            }
+
+            function runSevenSecondCircleMorphAndReverse() {
+                clearTimeout(morphReverseTimer); clearTimeout(morphCleanupTimer);
+                const shape = MORPH_SHAPES_7S[morphCursor % MORPH_SHAPES_7S.length]; morphCursor += 1;
+                if (orbitGuideEl) { orbitGuideEl.classList.remove('morph-diamond', 'morph-octagon', 'morph-star', 'morph-hexagon', 'morph-lotus'); orbitGuideEl.classList.add(shape.ringClass); }
+                nodes.forEach((n) => {
+                    n.classList.remove('morph-reverse'); n.style.setProperty('--morph-radius', shape.radius); n.style.setProperty('--morph-clip', shape.clip); n.style.setProperty('--morph-transform', shape.transform);
+                    n.classList.add('morph-break'); const r = n.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 8);
+                });
+                effectPillEl.textContent = `7s आकृति: ${shape.name} → रिवर्स`;
+                morphReverseTimer = setTimeout(() => {
+                    if (orbitGuideEl) orbitGuideEl.classList.remove('morph-diamond', 'morph-octagon', 'morph-star', 'morph-hexagon', 'morph-lotus');
+                    nodes.forEach((n) => { n.classList.remove('morph-break'); n.classList.add('morph-reverse'); n.style.removeProperty('--morph-radius'); n.style.removeProperty('--morph-clip'); n.style.removeProperty('--morph-transform'); });
+                    morphCleanupTimer = setTimeout(() => { nodes.forEach((n) => n.classList.remove('morph-reverse')); applyShapeClass(); }, 1100);
+                }, 3500);
+            }
+            setInterval(runSevenSecondCircleMorphAndReverse, 7000);
+
+            function pickUniqueShatterIndex() {
+                let next = Math.floor(Math.random() * SHATTER_SHAPES_POOL.length);
+                if (next === lastShatterShapeIdx) next = (next + 1) % SHATTER_SHAPES_POOL.length;
+                lastShatterShapeIdx = next;
+                return next;
+            }
+
+            function clearAddonSpinClasses() {
+                stageEl.classList.remove('addon-turbo-cw', 'addon-turbo-ccw', 'shatter-active');
+                nodes.forEach((n) => n.classList.remove('addon-turbo-spin', 'addon-anti-turbo-spin'));
+            }
+
+            function activateShatterFragments(baseIdx) {
+                stageEl.classList.add('shatter-active');
+                shatterShards.forEach((el, i) => {
+                    const clip = shardClips[(baseIdx + i) % shardClips.length];
+                    const ang = (i * Math.PI * 2) / 8 + (baseIdx * 0.35);
+                    el.style.setProperty('--shard-clip', clip);
+                    el.style.setProperty('--tx', `${(Math.cos(ang) * 155).toFixed(0)}px`);
+                    el.style.setProperty('--ty', `${(Math.sin(ang) * 165).toFixed(0)}px`);
+                    el.style.setProperty('--rot', `${(baseIdx * 65 + i * 45).toFixed(0)}deg`);
+                });
+            }
+
+            function runNextLevelAddonCycle() {
+                if (unityLock || hnyLock) return;
+                clearTimeout(addonRestoreTimer); clearTimeout(addonFlashTimer);
+                const phase = addonStageStep % 6;
+                addonStageStep += 1;
+
+                if (phase === 0) {
+                    clearAddonSpinClasses(); addonOrbitBoost = 2.6;
+                    stageEl.classList.add('addon-turbo-cw');
+                    nodes.forEach((n, i) => n.classList.add(i % 2 === 0 ? 'addon-turbo-spin' : 'addon-anti-turbo-spin'));
+                    effectPillEl.textContent = 'टर्बो CW + एंटी-स्पिन';
+                } else if (phase === 1) {
+                    clearAddonSpinClasses(); addonOrbitBoost = 1.0;
+                    effectPillEl.textContent = 'नॉर्मल गति';
+                } else if (phase === 2) {
+                    clearAddonSpinClasses(); addonOrbitBoost = 2.9;
+                    stageEl.classList.add('addon-turbo-ccw');
+                    nodes.forEach((n, i) => n.classList.add(i % 2 === 0 ? 'addon-anti-turbo-spin' : 'addon-turbo-spin'));
+                    effectPillEl.textContent = 'टर्बो CCW + रिवर्स स्पिन';
+                } else if (phase === 3) {
+                    clearAddonSpinClasses(); addonOrbitBoost = 1.6;
+                    const sIdx = pickUniqueShatterIndex(), sh = SHATTER_SHAPES_POOL[sIdx];
+                    activateShatterFragments(sIdx);
+                    nodes.forEach((n, i) => {
+                        const perNode = SHATTER_SHAPES_POOL[(sIdx + i * 2) % SHATTER_SHAPES_POOL.length];
+                        n.style.setProperty('--shatter-clip', perNode.clip); n.style.setProperty('--shatter-radius', perNode.radius); n.style.setProperty('--shatter-transform', perNode.transform);
+                        n.style.setProperty('--shatter-spin', i % 2 === 0 ? 'spinCW 1.9s linear infinite' : 'spinACW 1.9s linear infinite');
+                        n.classList.add('addon-shatter-morph');
+                        const r = n.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 12);
+                    });
+                    effectPillEl.textContent = `टूटी नई आकृति: ${sh.name}`;
+                    addonRestoreTimer = setTimeout(() => {
+                        stageEl.classList.remove('shatter-active');
+                        nodes.forEach((n) => {
+                            n.classList.remove('addon-shatter-morph');
+                            n.style.removeProperty('--shatter-clip'); n.style.removeProperty('--shatter-radius'); n.style.removeProperty('--shatter-transform'); n.style.removeProperty('--shatter-spin');
+                            n.classList.add('addon-restore-flash');
+                        });
+                        effectPillEl.textContent = 'वापस सामान्य रूप में';
+                        addonFlashTimer = setTimeout(() => nodes.forEach((n) => n.classList.remove('addon-restore-flash')), 900);
+                    }, 3400);
+                } else if (phase === 4) {
+                    clearAddonSpinClasses(); addonOrbitBoost = 1.0;
+                    nodes.forEach((n) => n.classList.remove('addon-shatter-morph'));
+                    effectPillEl.textContent = 'नॉर्मल अष्टकोण संतुलन';
+                } else {
+                    const sIdx = pickUniqueShatterIndex(), sh = SHATTER_SHAPES_POOL[sIdx];
+                    addonOrbitBoost = 2.3; stageEl.classList.add('addon-turbo-cw'); activateShatterFragments(sIdx + 3);
+                    nodes.forEach((n, i) => {
+                        const perNode = SHATTER_SHAPES_POOL[(sIdx + i * 3) % SHATTER_SHAPES_POOL.length];
+                        n.style.setProperty('--shatter-clip', perNode.clip); n.style.setProperty('--shatter-radius', perNode.radius); n.style.setProperty('--shatter-transform', perNode.transform);
+                        n.style.setProperty('--shatter-spin', i % 2 === 0 ? 'spinACW 1.4s linear infinite' : 'spinCW 1.4s linear infinite');
+                        n.classList.add('addon-shatter-morph');
+                    });
+                    effectPillEl.textContent = `नया शार्ड-स्पिन: ${sh.name}`;
+                    addonRestoreTimer = setTimeout(() => {
+                        clearAddonSpinClasses();
+                        nodes.forEach((n) => {
+                            n.classList.remove('addon-shatter-morph');
+                            n.style.removeProperty('--shatter-clip'); n.style.removeProperty('--shatter-radius'); n.style.removeProperty('--shatter-transform'); n.style.removeProperty('--shatter-spin');
+                        });
+                    }, 3400);
+                }
+            }
+            setInterval(runNextLevelAddonCycle, 6500);
+
+            setInterval(() => {
+                if (unityLock || hnyLock) return;
+                snapSpinSign *= -1; snapSpinPhase = 1;
+                const r = stageEl.getBoundingClientRect(); burst(r.left + r.width * 0.5, r.top + r.height * 0.5, 10);
+            }, 4200);
+
+            function triggerFinaleBursts() {
+                stageEl.classList.add('finale-pulse'); const r = stageEl.getBoundingClientRect();
+                for (let i = 0; i < 3; i++) setTimeout(() => burst(r.left + r.width * (0.25 + i * 0.25), r.top + r.height * 0.45, 22), i * 320);
+                setTimeout(() => stageEl.classList.remove('finale-pulse'), 3800);
+            }
+            function triggerBilingualHNY() {
+                if (hnyLock || unityLock) return; hnyLock = true;
+                clearTimeout(hnyTimerA); clearTimeout(hnyTimerB);
+                hnyMainEl.textContent = 'हैप्पी न्यू ईयर'; hnySubEl.textContent = '2027';
+                stageEl.classList.add('show-hny'); triggerFinaleBursts(); playChime();
+                hnyTimerA = setTimeout(() => { hnyMainEl.textContent = 'HAPPY NEW YEAR'; hnySubEl.textContent = '2027'; playChime(); }, 2200);
+                hnyTimerB = setTimeout(() => { stageEl.classList.remove('show-hny'); hnyLock = false; }, 4400);
+            }
+            function triggerUnityCircleMerge() {
+                if (unityLock) return; unityLock = true;
+                clearTimeout(unityTimer); clearTimeout(settleTimer); clearTimeout(holdTimer); clearTimeout(returnTimer); clearTimeout(cycleTimer); frontLock = false;
+                nodes.forEach((n) => { n.style.removeProperty('left'); n.style.removeProperty('top'); n.classList.remove('is-front-circle', 'is-stuck-screen', 'is-returning'); });
+                stageEl.classList.remove('has-front-circle', 'shatter-active'); stageEl.classList.add('unity-merging'); triggerFinaleBursts(); playChime();
+                unityTimer = setTimeout(() => { stageEl.classList.remove('unity-merging'); unityLock = false; syncNodesWithListings(); if (!autoCycle) setReplayVisible(true); }, 4600);
+            }
+            function relayCircleEffect() {
+                [0, 1, 3, 2, 4].forEach((nodeIdx, step) => {
+                    setTimeout(() => {
+                        const target = nodes[nodeIdx]; if (!target) return;
+                        if (!lockedByUser) { nodes.forEach((n) => n.classList.remove('is-active')); target.classList.add('is-active'); document.documentElement.style.setProperty('--active-accent', target.dataset.accent || '#ff4d6d'); }
+                        const rect = target.getBoundingClientRect(); burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+                    }, step * 480);
+                });
+            }
+
+            setInterval(() => {
+                secInShape -= 1;
+                if (secInShape <= 0) { secInShape = 5; if (!isOctagonPhase) isOctagonPhase = true; else { isOctagonPhase = false; shapeIdx = (shapeIdx + 1) % SHAPES_20.length; } applyShapeClass(); }
+                secInEffect -= 1;
+                if (secInEffect <= 0) { secInEffect = 8; effectIdx = (effectIdx + 1) % EFFECTS_COUNT; relayCircleEffect(); if (effectIdx === 20) triggerUnityCircleMerge(); else if (effectIdx === 39) triggerBilingualHNY(); }
+            }, 1000);
+
+            nodes.forEach((node, i) => {
+                node.addEventListener('click', () => {
+                    lockedByUser = true; nodes.forEach((n) => n.classList.remove('is-active')); node.classList.add('is-active');
+                    document.documentElement.style.setProperty('--active-accent', node.dataset.accent || '#ff4d6d');
+                    const listIdx = i % Math.max(1, listings.length); triggerCircleOutToCenter(node, listings[listIdx], listIdx); playChime();
+                });
+            });
+
+            function layoutNodes() {
+                const sw = stageEl.clientWidth, sh = stageEl.clientHeight, cx = sw * 0.5, cy = sh * 0.5;
+                latestCenter = { x: cx, y: cy };
+                const radius = Math.max(118, Math.min(sw * 0.30, sh * 0.25, Math.min(cx, cy) - 96));
+                if (orbitGuideEl) { orbitGuideEl.style.width = `${(radius * 2).toFixed(0)}px`; orbitGuideEl.style.height = `${(radius * 2).toFixed(0)}px`; orbitGuideEl.style.margin = `${(-radius).toFixed(0)}px 0 0 ${(-radius).toFixed(0)}px`; }
+                const coords = [], wheelCoords = [], starCoords = [];
+                const swingRad = (swingAngleDeg * Math.PI) / 180;
+                for (let i = 0; i < 4; i++) {
+                    const ang = orbitAngle + (i * Math.PI) / 2 + swingRad * 0.26;
+                    const x = cx + Math.cos(ang) * radius, y = cy + Math.sin(ang) * radius;
+                    coords.push([x, y]);
+                    if (nodes[i] && !nodes[i].classList.contains('is-front-circle')) {
+                        nodes[i].style.left = `${x}px`; nodes[i].style.top = `${y}px`;
+                        const selfSign = i % 2 === 0 ? 1 : -1;
+                        nodes[i].style.transform = `rotate(${(nodeSelfSpinDeg[i] * selfSign + snapSpinDeg * selfSign + swingAngleDeg * 0.55).toFixed(1)}deg)`;
+                    }
+                    if (pentaStarWheels[i]) { pentaStarWheels[i].style.left = `${x}px`; pentaStarWheels[i].style.top = `${y}px`; starCoords.push([x, y]); }
+                    const midAng = ang + Math.PI / 4, wx = cx + Math.cos(midAng) * Math.min(cx - 56, radius * 1.32), wy = cy + Math.sin(midAng) * Math.min(cy - 62, radius * 1.32);
+                    wheelCoords.push([wx, wy]);
+                    if (orbitWheels[i]) { orbitWheels[i].style.left = `${wx}px`; orbitWheels[i].style.top = `${wy}px`; }
+                    if (gapBigWheels[i]) {
+                        const gx = cx + Math.cos(midAng) * Math.min(cx - 54, radius * 1.06), gy = cy + Math.sin(midAng) * Math.min(cy - 58, radius * 1.06);
+                        gapBigWheels[i].style.left = `${gx}px`; gapBigWheels[i].style.top = `${gy}px`;
+                        if (wheelTopStars[i]) { wheelTopStars[i].style.left = `${gx}px`; wheelTopStars[i].style.top = `${gy}px`; }
+                    }
+                }
+                latestCoords = coords; latestStarCoords = starCoords;
+                if (midLineStars[0] && wheelCoords[0] && wheelCoords[1]) { midLineStars[0].style.left = `${(wheelCoords[0][0] + wheelCoords[1][0]) * 0.5}px`; midLineStars[0].style.top = `${(wheelCoords[0][1] + wheelCoords[1][1]) * 0.5}px`; }
+                if (midLineStars[1] && wheelCoords[2] && wheelCoords[3]) { midLineStars[1].style.left = `${(wheelCoords[2][0] + wheelCoords[3][0]) * 0.5}px`; midLineStars[1].style.top = `${(wheelCoords[2][1] + wheelCoords[3][1]) * 0.5}px`; }
+                if (nodes[4] && !nodes[4].classList.contains('is-front-circle')) {
+                    nodes[4].style.left = `${cx}px`; nodes[4].style.top = `${cy}px`;
+                    nodes[4].style.transform = `rotate(${(nodeSelfSpinDeg[4] - snapSpinDeg + swingAngleDeg * 0.45).toFixed(1)}deg)`;
+                }
+                if (centerStarEl) { centerStarEl.style.left = `${cx}px`; centerStarEl.style.top = `${cy}px`; }
+                webLines.forEach((line, i) => { if (line && coords[i]) { line.setAttribute('x1', coords[i][0]); line.setAttribute('y1', coords[i][1]); line.setAttribute('x2', cx); line.setAttribute('y2', cy); } });
+            }
+
+            loadState(); rebuildWishSelect(); renderListingInputs(); syncNodesWithListings(); applyShapeClass(); renderGreeting(); layoutNodes();
+            setTimeout(() => startListingQueue(listings.length), 1100);
+
+            (function loop() {
+                speedWavePhase += 0.018;
+                const waveFactor = 1.35 + 1.05 * Math.sin(speedWavePhase);
+                const activeSpeed = (speedMode === 'auto' ? waveFactor : manualSpeedFactor) * addonOrbitBoost;
+                if (spdLabel) spdLabel.textContent = `${activeSpeed.toFixed(1)}x`;
+                if (speedMode === 'auto' && spdSlider) spdSlider.value = Math.min(2.6, Math.max(0.25, activeSpeed)).toFixed(2);
+
+                swingPhase += 0.045 * Math.max(0.6, activeSpeed * 0.65);
+                swingAngleDeg = Math.sin(swingPhase) * 28;
+
+                if (snapSpinPhase > 0) {
+                    snapSpinPhase += 0.095;
+                    if (snapSpinPhase < 2.2) snapSpinDeg = Math.sin(snapSpinPhase * Math.PI) * 165 * snapSpinSign;
+                    else if (snapSpinPhase < 4.4) snapSpinDeg = -Math.sin((snapSpinPhase - 2.2) * Math.PI) * 165 * snapSpinSign;
+                    else { snapSpinDeg = 0; snapSpinPhase = 0; }
+                }
+
+                for (let i = 0; i < 5; i++) nodeSelfSpinDeg[i] = (nodeSelfSpinDeg[i] + (i % 2 === 0 ? 1.8 : -1.8) * activeSpeed) % 360;
+
+                const swingOrbitDelta = Math.cos(swingPhase) * 0.014;
+                const snapOrbitDelta = snapSpinPhase > 0 ? (snapSpinDeg * 0.00055) : 0;
+                orbitAngle += ((autoCycle ? 0.0042 : 0.0024) * activeSpeed) + swingOrbitDelta + snapOrbitDelta;
+
+                layoutNodes(); ctx.clearRect(0, 0, w, h);
+                for (let i = rings.length - 1; i >= 0; i--) { const rg = rings[i]; rg.r += 3.2; rg.life -= 0.026; if (rg.life <= 0) { rings.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = rg.life * 0.7; ctx.strokeStyle = rg.c; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+                for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.life -= 0.02; if (p.life <= 0) { sparks.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 3.0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+                requestAnimationFrame(loop);
+            })();
+        })();
+    </script>
+</body>
+</html>
